@@ -100,3 +100,15 @@ def test_time_series_diagnostics_notebook_contains_required_checks():
     assert "audit_scenario_historical_support" in all_source
     assert "RUN_CONDITIONAL_ARDL_BACKTEST = False" in all_source
     assert "expanding_window_ardl_backtest" in all_source
+
+
+def test_time_series_notebook_exposes_operational_ardl_backtest_gate():
+    notebook = _load_diagnostics_notebook()
+    all_source = "\\n".join(
+        "".join(cell.get("source", []))
+        if isinstance(cell.get("source", ""), list)
+        else cell.get("source", "")
+        for cell in notebook["cells"]
+    )
+    assert "RUN_OPERATIONAL_ARDL_BACKTEST = False" in all_source
+    assert "expanding_window_operational_ardl_backtest" in all_source
