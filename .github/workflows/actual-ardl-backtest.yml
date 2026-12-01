@@ -1,0 +1,51 @@
+name: Actual-data ARDL predictive backtest
+
+on:
+  push:
+    branches:
+      - portfolio/research-overhaul
+    paths:
+      - ".github/workflows/actual-ardl-backtest.yml"
+      - "scripts/run_actual_ardl_predictive_backtest.py"
+      - "src/ghana_banking/modeling/**"
+      - "data/raw/data_first.csv"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: actual-ardl-backtest-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  actual-data-backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out research branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install project and dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e .
+
+      - name: Run actual-data expanding-window backtest
+        run: python scripts/run_actual_ardl_predictive_backtest.py
+
+      - name: Upload backtest outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: actual-ardl-predictive-backtest
+          path: artifacts/actual_ardl_predictive_backtest/
+          if-no-files-found: error
+          retention-days: 30
