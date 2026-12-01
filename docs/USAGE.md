@@ -1023,3 +1023,65 @@ before choosing block lengths. The macro VAR must be stable and fitted to the
 same historical regressors, order and transformations used by the ARDL.
 Do not interpret the scenario contrast as a causal effect or as a probability
 that the adverse scenario will occur.
+
+
+## Expanding-window ARDL predictive-distribution backtest
+
+The combined predictive simulator can be evaluated chronologically by
+re-estimating the macro VAR and NPL ARDL at every forecast origin. The
+backtest forecasts macro inputs with the VAR, then simulates ARDL parameter,
+joint macro-innovation and NPL residual-innovation uncertainty. It reports
+empirical interval coverage, mean interval width and the Winkler interval
+score at each requested horizon:
+
+```python
+from ghana_banking.modeling import expanding_window_ardl_predictive_backtest
+
+result = expanding_window_ardl_predictive_backtest(
+    data=monthly_model_data,
+    dependent_variable="NPL ratio (%)",
+    regressors=["inflation", "cedi depreciation", "policy rate"],
+    ar_lags=2,
+    distributed_lags=2,
+    initial_window=100,
+    macro_var_lag_order=1,
+    horizons=[1, 3, 6],
+    interval_levels=[0.80, 0.90, 0.95],
+    step=1,
+    integrated_variables=["inflation", "cedi depreciation"],
+    hold_back=2,
+    benchmark_ar_lags=2,
+    draws=500,
+    macro_block_length=3,
+    npl_block_length=2,
+    seed=20261201,
+)
+print(result.metrics)
+pd.DataFrame(result.forecast_records).to_csv(
+    "ardl_predictive_backtest_forecasts.csv", index=False
+)
+```
+
+At each origin, the training prefix alone is used to fit the macro VAR and
+ARDL. Integrated macro variables are modelled in first differences and
+reconstructed in levels. The macro VAR lag order, ARDL lag structure,
+transformations, block lengths and interval levels are fixed by the researcher
+before running the exercise. The AR benchmark and conditional-ARDL forecast
+are reported as point-forecast comparators; neither is given the same full
+predictive simulation.
+
+Metrics include MAE and RMSE for the two point comparators, empirical
+prediction-interval coverage, mean interval width and mean Winkler interval
+score for each nominal coverage level. The Winkler score penalises misses
+rather than rewarding arbitrarily wide intervals. Coverage estimates must
+always be reported with the number of forecasts and interpreted cautiously
+when the backtest sample is small.
+
+This is an expanding-window pseudo-out-of-sample exercise using the available
+historical dataset. If source data were revised after their reference dates,
+the backtest cannot remove publication-delay or vintage look-ahead without
+archived real-time data. The routine also holds model-selection decisions,
+transformations and lag orders fixed; it does not include VAR parameter,
+model-selection, structural-change or transformation uncertainty. Review
+stability and residual diagnostics at each relevant stage, and do not treat
+nominal coverage as guaranteed calibration.
