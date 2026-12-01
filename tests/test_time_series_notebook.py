@@ -128,7 +128,7 @@ def test_time_series_notebook_exposes_joint_macro_operational_backtest_gate():
 
 
 def test_time_series_notebook_exposes_joint_macro_uncertainty_gate():
-    notebook = _load_notebook()
+    notebook = _load_diagnostics_notebook()
     source = "\n".join(
         "".join(cell.get("source", []))
         for cell in notebook["cells"]
