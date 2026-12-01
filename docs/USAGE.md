@@ -882,3 +882,46 @@ print(result.metrics)
 At each origin, separate univariate autoregressions forecast each macro regressor using only the training observations then available. For regressors explicitly classified as I(1), the macro model is fitted to first differences and the forecast changes are accumulated back to levels. Other regressors are forecast in levels. The lag orders and integration classifications are fixed by the researcher and must be justified before running the backtest.
 
 This is a **plug-in operational forecast benchmark**, not a full joint predictive distribution. The ARDL prediction intervals condition on the forecasted macro paths and exclude macro forecast error, cross-variable forecast dependence, parameter/model-selection uncertainty and structural change. The historical observations may also be revised data: without archived real-time vintages and publication dates, this workflow does not remove data-revision or publication-delay look-ahead. Report it separately from the conditional ARDL backtest, which uses realised future regressors.
+
+
+## Joint-macro operational ARDL backtest
+
+The operational ARDL backtest can forecast its macroeconomic inputs jointly
+with a VAR, rather than fitting a separate univariate autoregression to every
+input. The function is deliberately an alternative benchmark; use it only
+when at least two macro regressors have defensible, reviewed transformations
+and the VAR is stable and adequately diagnosed:
+
+```python
+from ghana_banking.modeling import expanding_window_joint_macro_ardl_backtest
+
+result = expanding_window_joint_macro_ardl_backtest(
+    data=monthly_model_data,
+    dependent_variable="NPL ratio (%)",
+    regressors=["inflation", "cedi depreciation", "policy rate"],
+    ar_lags=2,
+    distributed_lags=2,
+    initial_window=60,
+    macro_var_lag_order=1,
+    horizons=[1, 3, 6],
+    integrated_variables=["cedi depreciation"],
+    hold_back=2,
+)
+print(result.metrics)
+```
+
+The VAR is re-estimated at every forecast origin using only the available
+training prefix. Variables classified as I(1) are forecast in first
+differences and reconstructed in levels; other variables remain on their
+reviewed stationary modelling scale. Cross-variable lag dynamics enter the
+conditional-mean macro forecasts. The resulting paths are supplied to the
+ARDL equation, and performance is compared with AR, no-change and expanding-
+mean benchmarks.
+
+This is not a full joint predictive distribution. The ARDL prediction
+intervals condition on the point macro paths and exclude macro innovation
+uncertainty, parameter/model-selection uncertainty, structural change and
+real-time data-vintage uncertainty. The routine uses a fixed VAR lag order and
+does not automatically choose transformations or establish integration order.
+Review VAR stability and residual diagnostics for the chosen specification;
+do not interpret a successful backtest as causal evidence.
