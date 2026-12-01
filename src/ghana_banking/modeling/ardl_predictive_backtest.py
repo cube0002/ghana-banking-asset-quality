@@ -210,22 +210,20 @@ def expanding_window_ardl_predictive_backtest(
             start=nobs, end=nobs + max(horizon_list) - 1, dynamic=True,
         ).summary_frame()
 
-        interval_outputs: dict[float, pd.DataFrame] = {}
-        for level in levels:
-            simulated = forecast_ardl_predictive_distribution(
-                fitted_ardl=fitted_ardl,
-                fitted_macro_var=macro_fit,
-                historical_exog=train_x,
-                scenarios={"Baseline": macro_path},
-                integrated_variables=integrated,
-                baseline_name="Baseline",
-                draws=draws,
-                macro_block_length=macro_block_length,
-                npl_block_length=npl_block_length,
-                significance_level=1.0 - level,
-                seed=seed + origin_number,
-            )
-            interval_outputs[level] = simulated.reset_index(drop=True)
+        simulated = forecast_ardl_predictive_distribution(
+            fitted_ardl=fitted_ardl,
+            fitted_macro_var=macro_fit,
+            historical_exog=train_x,
+            scenarios={"Baseline": macro_path},
+            integrated_variables=integrated,
+            baseline_name="Baseline",
+            draws=draws,
+            macro_block_length=macro_block_length,
+            npl_block_length=npl_block_length,
+            significance_level=1.0 - max(levels),
+            seed=seed + origin_number,
+            interval_levels=levels,
+        ).reset_index(drop=True)
 
         for horizon in horizon_list:
             position = horizon - 1
@@ -240,10 +238,10 @@ def expanding_window_ardl_predictive_backtest(
                 "ar_forecast": float(ar_prediction["mean"].iloc[position]),
             }
             for level in levels:
-                distribution_row = interval_outputs[level].iloc[position]
+                distribution_row = simulated.iloc[position]
                 suffix = int(round(level * 100))
-                lower = float(distribution_row["predictive_lower"])
-                upper = float(distribution_row["predictive_upper"])
+                lower = float(distribution_row[f"predictive_lower_{suffix}"])
+                upper = float(distribution_row[f"predictive_upper_{suffix}"])
                 record[f"predictive_mean_{suffix}"] = float(distribution_row["predictive_mean"])
                 record[f"predictive_median_{suffix}"] = float(distribution_row["predictive_median"])
                 record[f"lower_{suffix}"] = lower
