@@ -137,3 +137,16 @@ def test_time_series_notebook_exposes_joint_macro_uncertainty_gate():
     assert "RUN_JOINT_MACRO_UNCERTAINTY = False" in source
     assert "forecast_ardl_macro_uncertainty" in source
     assert "ardl_joint_macro_uncertainty.csv" in source
+
+
+def test_time_series_notebook_exposes_combined_predictive_distribution_gate():
+    notebook = _load_diagnostics_notebook()
+    all_source = "\n".join(
+        "".join(cell.get("source", []))
+        if isinstance(cell.get("source", ""), list)
+        else cell.get("source", "")
+        for cell in notebook["cells"]
+    )
+    assert "RUN_JOINT_ARDL_PREDICTIVE_DISTRIBUTION = False" in all_source
+    assert "forecast_ardl_predictive_distribution" in all_source
+    assert "ardl_joint_predictive_distribution.csv" in all_source
