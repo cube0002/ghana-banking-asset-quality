@@ -1,6 +1,6 @@
 # Research design and econometric protocol
 
-**Status:** Research protocol, version 1.9  
+**Status:** Research protocol, version 1.15  
 **Project:** Ghana Banking Asset Quality  
 **Branch:** portfolio/research-overhaul  
 **Protocol date:** 1 December 2026
@@ -346,3 +346,48 @@ vintage/revision uncertainty. It is an alternative forecast benchmark, not an
 automatic replacement for the univariate baseline. Compare both against
 simple benchmarks using chronological MAE/RMSE and interval diagnostics
 before choosing a forecasting specification.
+
+
+### 6.7 Propagating joint macro innovation uncertainty into ARDL scenarios
+
+A prespecified macro scenario path is not a forecast distribution. To assess
+uncertainty in the macro inputs, the project adds a moving-block bootstrap of
+multivariate residual vectors from a fitted VAR. The VAR must be estimated on
+the same historical macro sample and the same reviewed transformations used
+by the ARDL regressors. Variables classified as I(1) enter the VAR in first
+differences; other variables remain on their reviewed stationary modelling
+scale.
+
+For each simulation draw, contiguous blocks of the fitted VAR residual vectors
+are sampled. The innovations are propagated through the fitted VAR lag
+matrices and added to each supplied scenario path. Integrated variables are
+reconstructed in levels. The same simulated innovation path is applied to
+every scenario within a draw, so scenario-minus-baseline contrasts are paired.
+This preserves contemporaneous residual dependence and within-block temporal
+ordering, but not dependence across block joins. The VAR and ARDL parameters
+are held fixed.
+
+The resulting quantiles describe **macro-input innovation uncertainty in
+the conditional ARDL mean only**. They are not full NPL prediction intervals.
+They exclude VAR and ARDL parameter uncertainty, future innovations in the
+NPL equation, scenario calibration and model-selection uncertainty,
+structural change and real-time data-vintage uncertainty. Do not combine
+these bands mechanically with conditional ARDL prediction intervals or
+parameter-only intervals. Report the draw count, block length, seed,
+transformations and exclusions. This simulation does not identify structural
+or causal macroeconomic shocks and does not assign probabilities to the
+supplied scenarios.
+
+The workflow is gated in the time-series notebook and is disabled by default.
+It should be run only after the ARDL specification, transformations, VAR
+stability and scenario paths have been reviewed.
+
+**Version 1.15 change note (1 December 2026):** Adds moving-block bootstrap
+propagation of joint VAR macro innovations through supplied ARDL scenario
+paths. The simulation preserves contemporaneous residual dependence and
+within-block ordering, uses paired macro innovation draws across scenarios,
+and reports macro-input uncertainty in the conditional ARDL mean only. It
+does not claim full predictive intervals and does not include ARDL/VAR
+parameter uncertainty or future NPL equation innovations. Version 1.14 added
+the expanding-window joint-macro operational ARDL backtest; earlier version
+notes remain in the version history above.
