@@ -56,8 +56,6 @@ def forecast_ardl_macro_uncertainty(
         raise TypeError("fitted_ardl must be fitted statsmodels ARDL results.")
     if not hasattr(fitted_macro_var, "coefs") or not hasattr(fitted_macro_var, "resid"):
         raise TypeError("fitted_macro_var must be fitted statsmodels VAR results.")
-    if not hasattr(fitted_macro_var, "is_stable") or not fitted_macro_var.is_stable():
-        raise ValueError("The fitted macro VAR must be stable.")
     if getattr(fitted_ardl.model, "fixed", None) is not None:
         raise NotImplementedError("ARDL models with fixed regressors are not supported.")
 
@@ -83,6 +81,8 @@ def forecast_ardl_macro_uncertainty(
     expected_var = stationary_history.to_numpy(dtype=float)
     if var_endog.shape != expected_var.shape or not np.allclose(var_endog, expected_var, rtol=1e-8, atol=1e-10):
         raise ValueError("The fitted macro VAR must use the same historical regressors and transformations.")
+    if not hasattr(fitted_macro_var, "is_stable") or not fitted_macro_var.is_stable():
+        raise ValueError("The fitted macro VAR must be stable.")
     lag_order = int(getattr(fitted_macro_var, "k_ar", 0))
     if lag_order < 1:
         raise ValueError("The fitted macro VAR must have at least one autoregressive lag.")
