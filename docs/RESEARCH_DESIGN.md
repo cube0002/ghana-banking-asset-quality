@@ -319,3 +319,30 @@ The operational ARDL backtest is a separate evaluation from the conditional ARDL
 This provides a transparent plug-in benchmark, but it is not a joint macroeconomic system. The separate macro forecasts do not preserve cross-variable forecast dependence. The ARDL intervals condition on point forecasts of the regressors and therefore omit macro-input forecast uncertainty; they must not be presented as full predictive intervals. Compare operational ARDL performance with univariate AR, no-change and expanding-mean benchmarks at each horizon, and report both point forecast errors and conditional interval coverage.
 
 The available historical series may contain revised observations. Unless source vintages and publication dates are archived and reconstructed at every origin, the exercise cannot eliminate look-ahead from later data revisions or publication delays. Label the evaluation as pseudo-real-time when only the latest revised history is available. Transformations and lag selection that depend on the data must be repeated inside each origin; this implementation holds the supplied transformations and lag orders fixed. No causal interpretation follows from predictive performance.
+
+
+### 6.6 Operational forecasting with jointly forecast macro inputs
+
+The univariate-macro operational ARDL backtest is retained as a transparent
+baseline. A second operational benchmark forecasts the macro regressors
+jointly with a VAR at each expanding-window origin. This allows lagged
+cross-variable dynamics to contribute to the conditional-mean macro paths.
+The transformations and I(0)/I(1) classifications remain externally reviewed:
+I(1) inputs are modelled in first differences and reconstructed in levels,
+while stationary inputs are modelled on their reviewed stationary scale.
+
+The joint-macro backtest must use only the training prefix available at each
+origin. Its VAR lag order, ARDL lag structure, regressors and transformations
+are held fixed across origins; any data-driven selection used in the intended
+production pipeline must be repeated inside each origin to avoid look-ahead.
+The macro VAR must be checked for stability and residual adequacy. An unstable
+VAR is rejected by the implementation rather than silently used for forecasts.
+
+This extension improves the conditional-mean macro forecasting system but
+does not yet deliver a joint predictive distribution. The ARDL intervals
+condition on point macro forecasts and omit macro innovation uncertainty,
+parameter and model-selection uncertainty, structural change and real-time
+vintage/revision uncertainty. It is an alternative forecast benchmark, not an
+automatic replacement for the univariate baseline. Compare both against
+simple benchmarks using chronological MAE/RMSE and interval diagnostics
+before choosing a forecasting specification.
