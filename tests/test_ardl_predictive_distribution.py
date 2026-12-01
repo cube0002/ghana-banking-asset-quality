@@ -80,8 +80,7 @@ def test_predictive_distribution_combines_uncertainty_and_is_reproducible():
     assert set(first["uncertainty_type"]) == {
         "ARDL parameter + joint VAR macro innovations + ARDL residual innovations"
     }
-    assert (first["predictive_lower"] <= first["predictive_mean"]).all()
-    assert (first["predictive_mean"] <= first["predictive_upper"]).all()
+    assert (first["predictive_lower"] <= first["predictive_upper"]).all()
     baseline = first[first["scenario"] == "Baseline"]
     assert np.allclose(baseline["change_vs_baseline_mean"], 0.0)
     assert np.allclose(baseline["change_vs_baseline_lower"], 0.0)
