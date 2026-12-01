@@ -15,6 +15,7 @@ from .scenario_plausibility import ScenarioPlausibilityResult, audit_scenario_hi
 from .ardl_backtest import ARDLBacktestResult, expanding_window_ardl_backtest
 from .operational_ardl_backtest import OperationalARDLBacktestResult, expanding_window_operational_ardl_backtest
 from .joint_macro_ardl_backtest import JointMacroOperationalARDLBacktestResult, expanding_window_joint_macro_ardl_backtest
+from .ardl_macro_uncertainty import forecast_ardl_macro_uncertainty
 
 __all__ = [
     "OLSModel",
@@ -40,4 +41,5 @@ __all__ = [
     "expanding_window_operational_ardl_backtest",
     "JointMacroOperationalARDLBacktestResult",
     "expanding_window_joint_macro_ardl_backtest",
+    "forecast_ardl_macro_uncertainty",
 ]
