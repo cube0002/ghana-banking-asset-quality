@@ -83,8 +83,6 @@ def forecast_ardl_macro_uncertainty(
     expected_var = stationary_history.to_numpy(dtype=float)
     if var_endog.shape != expected_var.shape or not np.allclose(var_endog, expected_var, rtol=1e-8, atol=1e-10):
         raise ValueError("The fitted macro VAR must use the same historical regressors and transformations.")
-    if int(getattr(fitted_macro_var, "k_endog", -1)) != len(columns):
-        raise ValueError("The fitted macro VAR dimension must match historical_exog.")
     lag_order = int(getattr(fitted_macro_var, "k_ar", 0))
     if lag_order < 1:
         raise ValueError("The fitted macro VAR must have at least one autoregressive lag.")
