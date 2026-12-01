@@ -1,9 +1,9 @@
 # Research design and econometric protocol
 
-**Status:** Research protocol, version 1.7  
+**Status:** Research protocol, version 1.8  
 **Project:** Ghana Banking Asset Quality  
 **Branch:** portfolio/research-overhaul  
-**Protocol date:** 22 November 2026
+**Protocol date:** 1 December 2026
 
 ## 1. Purpose and status
 
