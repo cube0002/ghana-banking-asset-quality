@@ -66,6 +66,7 @@ def test_predictive_distribution_combines_uncertainty_and_is_reproducible():
         macro_block_length=3,
         npl_block_length=2,
         seed=17,
+        interval_levels=[0.80, 0.90, 0.95],
     )
     second = forecast_ardl_predictive_distribution(
         fitted, macro_var, historical, scenarios,
@@ -74,6 +75,7 @@ def test_predictive_distribution_combines_uncertainty_and_is_reproducible():
         macro_block_length=3,
         npl_block_length=2,
         seed=17,
+        interval_levels=[0.80, 0.90, 0.95],
     )
     pd.testing.assert_frame_equal(first, second)
     assert len(first) == 10
@@ -81,6 +83,10 @@ def test_predictive_distribution_combines_uncertainty_and_is_reproducible():
         "ARDL parameter + joint VAR macro innovations + ARDL residual innovations"
     }
     assert (first["predictive_lower"] <= first["predictive_upper"]).all()
+    for level in (80, 90, 95):
+        assert (first[f"predictive_lower_{level}"] <= first[f"predictive_upper_{level}"]).all()
+    assert (first["predictive_lower_80"] >= first["predictive_lower_90"]).all()
+    assert (first["predictive_upper_80"] <= first["predictive_upper_90"]).all()
     baseline = first[first["scenario"] == "Baseline"]
     assert np.allclose(baseline["change_vs_baseline_mean"], 0.0)
     assert np.allclose(baseline["change_vs_baseline_lower"], 0.0)
