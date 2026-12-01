@@ -1035,6 +1035,7 @@ empirical interval coverage, mean interval width and the Winkler interval
 score at each requested horizon:
 
 ```python
+import pandas as pd
 from ghana_banking.modeling import expanding_window_ardl_predictive_backtest
 
 result = expanding_window_ardl_predictive_backtest(
@@ -1048,7 +1049,7 @@ result = expanding_window_ardl_predictive_backtest(
     horizons=[1, 3, 6],
     interval_levels=[0.80, 0.90, 0.95],
     step=1,
-    integrated_variables=["inflation", "cedi depreciation"],
+    integrated_variables=[],  # list only regressors reviewed as I(1) in this specification
     hold_back=2,
     benchmark_ar_lags=2,
     draws=500,
