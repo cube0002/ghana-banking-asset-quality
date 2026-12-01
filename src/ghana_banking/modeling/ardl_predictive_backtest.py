@@ -147,6 +147,8 @@ def expanding_window_ardl_predictive_backtest(
     levels = [float(level) for level in interval_levels]
     if any(not 0 < level < 1 for level in levels) or len(set(levels)) != len(levels):
         raise ValueError("interval_levels must contain unique values strictly between 0 and 1.")
+    if len({int(round(level * 100)) for level in levels}) != len(levels):
+        raise ValueError("interval_levels must map to distinct whole-percentage labels.")
     levels.sort()
     if not isinstance(step, int) or isinstance(step, bool) or step < 1:
         raise ValueError("step must be a positive integer.")
