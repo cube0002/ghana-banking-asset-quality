@@ -5,6 +5,7 @@ import json
 import warnings
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 from statsmodels.tsa.stattools import adfuller, kpss, zivot_andrews
 
@@ -43,12 +44,12 @@ def test_series(name: str, series: pd.Series, transformation: str) -> dict:
         "kpss_lags": int(kp[2]),
         "zivot_andrews_statistic": float(za[0]),
         "zivot_andrews_pvalue": float(za[1]),
-        "zivot_andrews_lags": int(za[2]),
-        "zivot_andrews_break_index": int(za[3]),
-        "zivot_andrews_break_date": str(values.index[int(za[3])]),
         "zivot_andrews_critical_values": {
-            str(k): float(v) for k, v in za[4].items()
+            str(k): float(v) for k, v in za[2].items()
         },
+        "zivot_andrews_lags": int(za[3]),
+        "zivot_andrews_break_index": int(za[4]),
+        "zivot_andrews_break_date": str(values.index[int(za[4])]),
         "interpretation_note": (
             "ADF and Zivot-Andrews null: unit root; KPSS null: level stationarity. "
             "Zivot-Andrews allows one endogenous break in the intercept."
@@ -70,12 +71,8 @@ def main() -> None:
 
     series = {
         "npl_ratio": raw[NPL],
-        "monthly_inflation_pct": 100.0 * pd.Series(
-            __import__("numpy").log(raw[CPI]), index=raw.index
-        ).diff(),
-        "cedi_depreciation_pct": 100.0 * pd.Series(
-            __import__("numpy").log(raw[FX]), index=raw.index
-        ).diff(),
+        "monthly_inflation_pct": 100.0 * np.log(raw[CPI]).diff(),
+        "cedi_depreciation_pct": 100.0 * np.log(raw[FX]).diff(),
         "policy_rate_change_pp": raw[POLICY].diff(),
     }
     rows = []
