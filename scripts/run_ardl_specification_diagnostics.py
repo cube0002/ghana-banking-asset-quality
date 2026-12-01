@@ -69,8 +69,13 @@ def main() -> None:
     if (raw[[CPI, FX]] <= 0).any().any():
         raise ValueError("CPI and FX must be positive to calculate log changes.")
 
+    # Original macro levels are included separately because an ECM/bounds
+    # specification must be assessed in economically meaningful levels.
     series = {
         "npl_ratio": raw[NPL],
+        "log_cpi_level": np.log(raw[CPI]),
+        "log_exchange_rate_level": np.log(raw[FX]),
+        "policy_rate_level": raw[POLICY],
         "monthly_inflation_pct": 100.0 * np.log(raw[CPI]).diff(),
         "cedi_depreciation_pct": 100.0 * np.log(raw[FX]).diff(),
         "policy_rate_change_pp": raw[POLICY].diff(),
