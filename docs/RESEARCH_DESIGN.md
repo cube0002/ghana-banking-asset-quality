@@ -1,6 +1,6 @@
 # Research design and econometric protocol
 
-**Status:** Research protocol, version 1.15  
+**Status:** Research protocol, version 1.16  
 **Project:** Ghana Banking Asset Quality  
 **Branch:** portfolio/research-overhaul  
 **Protocol date:** 1 December 2026
@@ -391,3 +391,36 @@ does not claim full predictive intervals and does not include ARDL/VAR
 parameter uncertainty or future NPL equation innovations. Version 1.14 added
 the expanding-window joint-macro operational ARDL backtest; earlier version
 notes remain in the version history above.
+
+
+### 6.8 Combined conditional predictive distribution
+
+The project adds a simulation that combines three uncertainty sources for
+conditional NPL scenario forecasts: (i) joint draws of the fitted ARDL
+coefficient vector from its estimated covariance matrix; (ii) moving-block
+bootstrap draws of multivariate residual vectors from a fitted macro VAR,
+propagated through its lag matrices and added to the supplied macro scenario
+paths; and (iii) moving-block bootstrap draws of fitted ARDL residuals,
+recursively propagated through the drawn ARDL autoregressive coefficients.
+The same coefficient, macro innovation and NPL innovation draws are applied
+to every scenario within a replication, allowing paired scenario-baseline
+contrasts.
+
+These are conditional predictive intervals under the specified simulation
+scheme. The VAR parameters are held fixed. The procedure excludes uncertainty
+in scenario calibration, model/specification selection, transformations,
+structural change and real-time data vintages. Its residual bootstrap requires
+the fitted VAR and ARDL innovations to be reasonably representative of future
+innovations; residual serial-correlation and heteroskedasticity diagnostics
+must inform block-length choices. A stable VAR and exact alignment of
+historical samples, regressor order and transformations are prerequisites.
+The intervals do not establish causal effects or the probability of a
+scenario narrative.
+
+**Version 1.16 change note (1 December 2026):** Adds a combined conditional
+ARDL predictive simulation incorporating ARDL coefficient uncertainty, joint
+VAR macro-input innovations and future ARDL residual innovations. Common
+simulation draws are applied across scenarios for paired contrasts. The
+resulting intervals remain conditional on fixed model specifications and
+scenario paths, with VAR parameter, scenario-calibration, model-selection,
+structural-change and vintage uncertainty excluded.
