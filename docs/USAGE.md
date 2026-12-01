@@ -855,3 +855,30 @@ print(backtest.metrics)
 ```
 
 This is an **oracle-information conditional backtest**: future macro regressors are known at their realised values. It evaluates the NPL equation conditional on the macro path, not the end-to-end operational forecast that would have been available in real time. Do not present its ARDL accuracy as deployable forecast accuracy. To assess operational performance, macroeconomic inputs must themselves be forecast at each origin using only information available then, or a real-time vintage dataset must be used. The lag structure and transformations are fixed by the caller; any data-driven selection must be repeated within each training window. Report MAE, RMSE, interval coverage and interval width by horizon alongside all benchmarks.
+
+
+## Operational ARDL backtesting with forecasted macro inputs
+
+The operational backtest forecasts each exogenous macroeconomic input at every expanding-window origin before passing those forecasts to the ARDL equation:
+
+```python
+from ghana_banking.modeling import expanding_window_operational_ardl_backtest
+
+result = expanding_window_operational_ardl_backtest(
+    data=monthly_model_data,
+    dependent_variable="NPL ratio (%)",
+    regressors=["inflation", "cedi depreciation", "policy-rate change"],
+    ar_lags=2,
+    distributed_lags=2,
+    initial_window=60,
+    horizons=[1, 3, 6],
+    macro_lags=2,
+    integrated_variables=[],
+    hold_back=2,
+)
+print(result.metrics)
+```
+
+At each origin, separate univariate autoregressions forecast each macro regressor using only the training observations then available. For regressors explicitly classified as I(1), the macro model is fitted to first differences and the forecast changes are accumulated back to levels. Other regressors are forecast in levels. The lag orders and integration classifications are fixed by the researcher and must be justified before running the backtest.
+
+This is a **plug-in operational forecast benchmark**, not a full joint predictive distribution. The ARDL prediction intervals condition on the forecasted macro paths and exclude macro forecast error, cross-variable forecast dependence, parameter/model-selection uncertainty and structural change. The historical observations may also be revised data: without archived real-time vintages and publication dates, this workflow does not remove data-revision or publication-delay look-ahead. Report it separately from the conditional ARDL backtest, which uses realised future regressors.
