@@ -125,3 +125,15 @@ def test_time_series_notebook_exposes_joint_macro_operational_backtest_gate():
     assert "RUN_JOINT_MACRO_OPERATIONAL_ARDL_BACKTEST = False" in all_source
     assert "expanding_window_joint_macro_ardl_backtest" in all_source
     assert "ardl_joint_macro_operational_metrics.csv" in all_source
+
+
+def test_time_series_notebook_exposes_joint_macro_uncertainty_gate():
+    notebook = _load_notebook()
+    source = "\n".join(
+        "".join(cell.get("source", []))
+        for cell in notebook["cells"]
+        if cell.get("cell_type") == "code"
+    )
+    assert "RUN_JOINT_MACRO_UNCERTAINTY = False" in source
+    assert "forecast_ardl_macro_uncertainty" in source
+    assert "ardl_joint_macro_uncertainty.csv" in source
