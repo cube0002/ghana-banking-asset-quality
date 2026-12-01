@@ -972,3 +972,54 @@ uncertainty. Report the draw count, block length, seed, integration
 transformations and all excluded uncertainty sources. The routine does not
 identify causal macro shocks or assign probabilities to the supplied
 scenarios.
+
+
+## Combined conditional ARDL predictive distribution
+
+For a fuller conditional predictive distribution, combine ARDL coefficient
+draws, joint macro VAR innovation paths and future ARDL residual innovations:
+
+```python
+from ghana_banking.modeling import forecast_ardl_predictive_distribution
+
+predictive_distribution = forecast_ardl_predictive_distribution(
+    fitted_ardl=fitted_ardl,
+    fitted_macro_var=fitted_macro_var,
+    historical_exog=historical_macro_variables,
+    scenarios=joint_paths,
+    integrated_variables=["inflation"],
+    baseline_name="Baseline",
+    draws=3000,
+    macro_block_length=3,
+    npl_block_length=1,
+    significance_level=0.05,
+    seed=20261201,
+)
+print(predictive_distribution)
+predictive_distribution.to_csv(
+    "ardl_joint_predictive_distribution.csv", index=False
+)
+```
+
+The function draws the ARDL coefficient vector jointly from its estimated
+covariance matrix. It samples contiguous blocks of multivariate VAR residual
+vectors, propagates them through the fitted VAR lag matrices and adds the
+resulting deviations to the supplied scenario paths. It separately samples
+blocks of fitted ARDL residuals and propagates those future NPL innovations
+through the drawn ARDL autoregressive coefficients. Common coefficient,
+macro-innovation and NPL-innovation draws are applied across scenarios within
+each simulation replication, yielding paired scenario-minus-baseline
+contrasts.
+
+The reported quantiles are **conditional predictive intervals under this
+simulation scheme**, not unconditional statements about future NPL outcomes.
+They include ARDL coefficient uncertainty, macro-input innovation uncertainty
+and ARDL residual innovation uncertainty. They hold VAR parameters fixed and
+exclude scenario-calibration uncertainty, model/specification selection,
+uncertainty in transformations, structural change and real-time data-vintage
+uncertainty. The residual bootstrap assumes fitted innovations represent
+future innovations; inspect residual serial correlation and heteroskedasticity
+before choosing block lengths. The macro VAR must be stable and fitted to the
+same historical regressors, order and transformations used by the ARDL.
+Do not interpret the scenario contrast as a causal effect or as a probability
+that the adverse scenario will occur.
