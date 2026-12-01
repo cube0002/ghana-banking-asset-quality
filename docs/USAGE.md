@@ -925,3 +925,50 @@ real-time data-vintage uncertainty. The routine uses a fixed VAR lag order and
 does not automatically choose transformations or establish integration order.
 Review VAR stability and residual diagnostics for the chosen specification;
 do not interpret a successful backtest as causal evidence.
+
+
+## Joint macro-input uncertainty for ARDL scenarios
+
+The joint-macro operational backtest uses a VAR conditional-mean path for each
+macro input. To assess uncertainty around prespecified macro scenario paths,
+the project provides a moving-block bootstrap of fitted VAR innovations:
+
+```python
+from ghana_banking.modeling import forecast_ardl_macro_uncertainty
+
+macro_uncertainty = forecast_ardl_macro_uncertainty(
+    fitted_ardl=fitted_ardl,
+    fitted_macro_var=fitted_macro_var,
+    historical_exog=historical_macro_variables,
+    scenarios=joint_paths,
+    integrated_variables=["inflation"],
+    baseline_name="Baseline",
+    draws=2000,
+    block_length=3,
+    significance_level=0.05,
+    seed=20261201,
+)
+print(macro_uncertainty)
+macro_uncertainty.to_csv("ardl_joint_macro_uncertainty.csv", index=False)
+```
+
+Fit the macro VAR to the exact historical exogenous frame supplied to the
+function, after differencing the variables listed in integrated_variables
+and dropping the first differenced observation. Column order, sample and
+transformations must match. The function samples contiguous blocks of
+multivariate VAR residual vectors and propagates each innovation draw through
+the estimated VAR lag matrices. This retains contemporaneous residual
+dependence and within-block ordering; dependence across block joins is not
+preserved. The same simulated macro innovation path is applied to every
+scenario in a draw, supporting paired scenario-minus-baseline contrasts.
+
+The resulting quantiles describe **macro-input innovation uncertainty in the
+conditional ARDL mean only**. They are not full NPL prediction intervals and
+must not be combined mechanically with existing ARDL conditional prediction
+intervals or parameter-only intervals. They exclude ARDL and VAR parameter
+uncertainty, future NPL equation innovations, scenario calibration and
+model-selection uncertainty, structural change and real-time data-vintage
+uncertainty. Report the draw count, block length, seed, integration
+transformations and all excluded uncertainty sources. The routine does not
+identify causal macro shocks or assign probabilities to the supplied
+scenarios.
