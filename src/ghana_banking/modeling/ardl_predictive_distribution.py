@@ -24,6 +24,7 @@ def forecast_ardl_predictive_distribution(
     npl_block_length: int = 1,
     significance_level: float = 0.05,
     seed: int | None = 12345,
+    interval_levels: Sequence[float] | None = None,
 ) -> pd.DataFrame:
     """Simulate conditional NPL predictive distributions for macro scenarios.
 
@@ -71,6 +72,14 @@ def forecast_ardl_predictive_distribution(
             raise ValueError(f"{name} must be a positive integer.")
     if not isinstance(significance_level, (int, float)) or not 0 < significance_level < 1:
         raise ValueError("significance_level must lie strictly between 0 and 1.")
+    if interval_levels is None:
+        coverage_levels = [1.0 - float(significance_level)]
+    else:
+        if not isinstance(interval_levels, (list, tuple)) or not interval_levels:
+            raise ValueError("interval_levels must be a non-empty sequence when supplied.")
+        coverage_levels = [float(level) for level in interval_levels]
+        if any(not 0 < level < 1 for level in coverage_levels) or len(set(coverage_levels)) != len(coverage_levels):
+            raise ValueError("interval_levels must contain unique values strictly between 0 and 1.")
     if not hasattr(fitted_ardl, "model") or not hasattr(fitted_ardl, "cov_params"):
         raise TypeError("fitted_ardl must be fitted statsmodels ARDL results.")
     if not hasattr(fitted_macro_var, "model") or not hasattr(fitted_macro_var, "coefs"):
@@ -241,7 +250,7 @@ def forecast_ardl_predictive_distribution(
     for name, values in simulated.items():
         contrasts = values - baseline_draws
         for position, period in enumerate(common_index):
-            records.append({
+            record = {
                 "scenario": name,
                 "period": str(period),
                 "predictive_mean": float(values[:, position].mean()),
@@ -258,7 +267,14 @@ def forecast_ardl_predictive_distribution(
                 "seed": seed,
                 "significance_level": float(significance_level),
                 "uncertainty_type": "ARDL parameter + joint VAR macro innovations + ARDL residual innovations",
-            })
+            }
+            for level in coverage_levels:
+                suffix = int(round(level * 100))
+                record[f"predictive_lower_{suffix}"] = float(np.quantile(values[:, position], (1.0 - level) / 2.0))
+                record[f"predictive_upper_{suffix}"] = float(np.quantile(values[:, position], 1.0 - (1.0 - level) / 2.0))
+                record[f"change_vs_baseline_lower_{suffix}"] = float(np.quantile(contrasts[:, position], (1.0 - level) / 2.0))
+                record[f"change_vs_baseline_upper_{suffix}"] = float(np.quantile(contrasts[:, position], 1.0 - (1.0 - level) / 2.0))
+            records.append(record)
     result = pd.DataFrame(records)
     numeric = result.select_dtypes(include=[np.number]).to_numpy(dtype=float)
     if not np.isfinite(numeric).all():
