@@ -17,6 +17,7 @@ from .operational_ardl_backtest import OperationalARDLBacktestResult, expanding_
 from .joint_macro_ardl_backtest import JointMacroOperationalARDLBacktestResult, expanding_window_joint_macro_ardl_backtest
 from .ardl_macro_uncertainty import forecast_ardl_macro_uncertainty
 from .ardl_predictive_distribution import forecast_ardl_predictive_distribution
+from .ardl_predictive_backtest import ARDLPredictiveBacktestResult, expanding_window_ardl_predictive_backtest
 
 __all__ = [
     "OLSModel",
@@ -44,4 +45,6 @@ __all__ = [
     "expanding_window_joint_macro_ardl_backtest",
     "forecast_ardl_macro_uncertainty",
     "forecast_ardl_predictive_distribution",
+    "ARDLPredictiveBacktestResult",
+    "expanding_window_ardl_predictive_backtest",
 ]
