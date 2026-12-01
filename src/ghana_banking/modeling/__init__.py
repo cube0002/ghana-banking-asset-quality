@@ -13,6 +13,7 @@ from .joint_scenario_calibration import calibrate_joint_historical_scenario_path
 from .scenario_sensitivity import ARDLScenarioSensitivityResult, run_ardl_scenario_sensitivity
 from .scenario_plausibility import ScenarioPlausibilityResult, audit_scenario_historical_support
 from .ardl_backtest import ARDLBacktestResult, expanding_window_ardl_backtest
+from .operational_ardl_backtest import OperationalARDLBacktestResult, expanding_window_operational_ardl_backtest
 
 __all__ = [
     "OLSModel",
@@ -34,4 +35,6 @@ __all__ = [
     "audit_scenario_historical_support",
     "ARDLBacktestResult",
     "expanding_window_ardl_backtest",
+    "OperationalARDLBacktestResult",
+    "expanding_window_operational_ardl_backtest",
 ]
