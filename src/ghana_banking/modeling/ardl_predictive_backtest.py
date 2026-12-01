@@ -201,7 +201,7 @@ def expanding_window_ardl_predictive_backtest(
             order=distributed_lags, trend=trend, hold_back=hold_back,
         ).fit()
         fitted_ar = AutoReg(
-            train_y, lags=benchmark_ar_lags, trend=trend, old_names=False
+            train_y, lags=benchmark_ar_lags, trend=trend
         ).fit()
         nobs = len(train_y)
         conditional = fitted_ardl.get_prediction(
