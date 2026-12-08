@@ -72,6 +72,7 @@ def main() -> None:
         )
         critical = result.critical_values
         pvalues = result.pvalue
+        serial = fitted.test_serial_correlation(lags=12)
         row = {
             "npl_lags": p,
             "exog_lags": 1,
@@ -88,9 +89,7 @@ def main() -> None:
             "critical_99_lower": float(critical.loc[99.0, "lower"]),
             "critical_99_upper": float(critical.loc[99.0, "upper"]),
             "error_correction_y_lag1": float(fitted.params.get("npl_ratio.L1", np.nan)),
-            "serial_correlation_pvalue_lag12": float(
-                fitted.test_serial_correlation(lags=12).pvalue
-            ),
+            "serial_correlation_pvalue_lag12": float(serial.iloc[-1, 1]),
         }
         rows.append(row)
         detail[str(p)] = {
