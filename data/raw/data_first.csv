@@ -247,11 +247,11 @@ Name of Series,Monetary Policy Rate (%),"Consumer Price Index, All Items","USD E
 01/06/2026,14,270.84,12.1341,417627.1826,4121.3188,4.4,16.1,20.45
 01/07/2026,14,271.08,12.023,409943.9148,3831.1905,4.3,15.93,19.68
 01/08/2026,14,268.45,12.0514,413040.7067,4150.1607,4.26,15.66,19.1
-Mnemonic,Parent Mnemonic,Databank,Units of Measure,Data Family,Data Source,Frequency,First Observation,
-Parent Mnemonic,,,,,,,,
-Databank,,,,,,,,
-Data Family,,,,,,,,
-Data Source,,,,,,,,
-Units of Measure,,,,,,,,
-First Observation,,,,,,,,
-Frequency,,,,,,,,
+Mnemonic,GHA_INR_1,GH_PRI_1,GHA_EXR-05,GHA_MAG_8,GHA_CMP_06,GHA_FSI_5,GHA_FSI_2,GHA_FSI_1
+Parent Mnemonic,GHA_INR_0,,GHA_EXR_00,MAG,GHA_CMP_05,GHA_FSI_0,GHA_FSI_0,GHA_FSI_0
+Databank,INR,NAT,EXT,MON,EXT,INR,INR,INR
+Data Family,Interest rates,Consumer prices,Exchange Rates,Monetary Aggregates,Commodity Prices,Financial Soundness Indicators,Financial Soundness Indicators,Financial Soundness Indicators
+Data Source,Bank of Ghana,Ghana Statistical Service,Bank of Ghana,Bank of Ghana,Reuters,Bank of Ghana,Bank of Ghana,Bank of Ghana
+Units of Measure,"Percent, p.a.",Index 100 = 2021,GHC per Foreign Currency,GHC Million,USD/fine ounce,Percent,Percent,Percent
+First Observation,Jan-71,Jan-71,Jan-00,Jan-99,Jan-10,Jan-06,Jan-06,Jan-06
+Frequency,M,M,M,M,M,M,M,M
