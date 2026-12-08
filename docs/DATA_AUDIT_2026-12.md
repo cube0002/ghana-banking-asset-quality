@@ -2,9 +2,9 @@
 
 **Audit date:** 8 December 2026  
 **Branch:** `portfolio/research-overhaul`  
-**Status:** Preliminary source-integrity audit; no raw observations have been changed.
+**Status:** Updated after the 8 December 2026 Bank of Ghana Database Portal export; the original comparison below is retained as a historical audit of the pre-refresh file.
 
-## 1. Scope
+**Important:** Sections 2–5 describe the pre-refresh 2010–2025 file and its then-current M2+ quarantine. Section 7 supersedes those operational decisions using the full portal export; the refreshed source file is now used for the project.\n\n## 1. Scope
 
 This audit checks the raw monthly file `data/raw/data_first.csv` and compares selected observations with Bank of Ghana statistical publications. It is a source-integrity review, not an econometric results report.
 
@@ -142,3 +142,54 @@ This narrows the observed issue: it is not evidence that the whole 2021–2022 m
 ## 8. Reproducibility boundary
 
 The raw CSV and quarterly GDP source have not been edited. This audit is based on parsing the repository's raw monthly file and checking selected values against the cited Bank of Ghana publications. The notebook has been updated to quarantine M2+, but a full local notebook execution and empirical test run are still required before its generated outputs can be treated as reproduced results.
+
+
+## 7. Full portal-export reconciliation and sample extension (8 December 2026)
+
+### Source and coverage
+
+The user supplied a CSV export from the Bank of Ghana Database Portal. The original export is preserved as `data/raw/bog_database_portal_export_2026-12-08.csv`; the standardized project source `data/raw/data_first.csv` has been rebuilt from it without changing the provider's numeric observations. The export contains 248 unique monthly observations from January 2006 through August 2026. All eight exported variables have values in all 248 rows. The comparison with the previous project file covers 192 common months, January 2010–December 2025.
+
+The standardized raw file retains the project's original column order and `DD/MM/YYYY` date convention. The monthly cleaned file and the GDP-joined master file have been regenerated. The latter ends in July 2025 because quarterly GDP ends at 2025Q3 and is linearly interpolated only to the quarter's first month; no monthly GDP observations are created beyond that source endpoint.
+
+### Variable-by-variable comparison
+
+| Variable | Overlap | Exact matches | Differences greater than 0.1 | Main finding |
+|---|---:|---:|---:|---|
+| Monetary Policy Rate | 192 | 192 | 0 | Exact match |
+| CPI | 192 | 192 | 0 | Exact match |
+| USD/GHS exchange rate | 192 | 0 | 110 | New series mnemonic; definition/continuity review required |
+| Total Liquidity (M2+) | 190 comparable values | 29 | 17 | Historical September mapping corrected; two old missing months supplied |
+| Gold price | 190 comparable values | 161 | 4 | Four 2023 differences; two old missing months supplied |
+| Return on Assets | 192 | 1 | 0 | Maximum difference 0.005 percentage points |
+| Non-Performing Loan Ratio | 192 | 20 | 0 | Maximum difference 0.005 percentage points |
+| Capital Adequacy Ratio | 192 | 27 | 0 | Maximum difference 0.004977 percentage points |
+
+The full observation-level comparison and the summary statistics are available in:
+
+- `data/audit/monthly_series_reconciliation_2026-12-08.csv`
+- `data/audit/monthly_series_reconciliation_summary_2026-12-08.csv`
+
+### Interpretation of the differences
+
+**Monetary policy rate and CPI.** All 192 common-month values match exactly.
+
+**Banking-sector ratios.** ROA, NPL and CAR are within 0.005 percentage points of the previous file in every overlapping month. These are consistent with differences in displayed precision, not evidence of a material change in the series.
+
+**M2+.** The portal export supplies the correct Total Liquidity (M2+) history in the months where the previous file had September values matching Reserve Money. It also supplies November and December 2025, which were missing previously. There are 17 differences greater than 0.1 in the 192-month overlap: the 14 September observations from 2010–2023, September 2025, December 2023 and February 2024. The September mapping issue is therefore corrected in the refreshed source. September 2025 and the two small differences should be treated as source-vintage changes unless a further release comparison establishes otherwise. M2+ is no longer quarantined solely because of the old September mapping error; its stationarity and break properties still need to be tested before model selection.
+
+**Exchange rate.** The previous source metadata identifies the exchange-rate series as `GHA_EXR_1`; the portal export identifies it as `GHA_EXR-05`. The portal metadata describes its unit as GHC per Foreign Currency, while the column label says monthly-average USD exchange rate. Although the source is Bank of Ghana and the labels appear related, the different mnemonic and 110 differences greater than 0.1 (14 greater than 1) mean that this is not safely described as a routine revision. The refreshed project file uses the portal-export series as supplied, but the definition and continuity break must be verified before drawing long-run conclusions from FX.
+
+**Gold price.** The old file and portal export differ by more than 0.1 in four overlapping months: January 2023, May 2023, June 2023 and July 2023. The old November and December 2025 values were missing; the export supplies both. The export's metadata says the first observation is January 2010, even though its data rows contain values from January 2006. The earlier observations are retained exactly as exported, but the metadata inconsistency should be checked with the provider before treating the pre-2010 segment as fully validated.
+
+### Sample-window decision
+
+The monthly source window is now **January 2006–August 2026 (248 monthly observations)**. The GDP source remains **2006Q1–2025Q3**. Monthly analyses that do not require GDP can use the refreshed monthly window, subject to variable-specific checks. Analyses that require GDP are constrained by the shorter GDP source window and by the existing monthly alignment rule. Do not claim that every model uses all 248 months.
+
+### Modelling and reproducibility decision
+
+- The M2+ source-mapping quarantine has been lifted because the new source export supplies the full monthly M2+ series, including the formerly mis-mapped September observations.
+- M2+ has been added to the candidate log-level and growth transformations in the diagnostics notebook. It is not automatically admitted to a final regression or VAR; unit-root, break and model-eligibility evidence must still be reviewed.
+- The exchange-rate series is refreshed to the portal export, but the mnemonic change must remain explicit in any interpretation and model specification.
+- The raw portal export is preserved separately from the normalized project CSV. The full overlap comparison is retained as an audit trail.
+- The previous September crosswalk files remain useful historical evidence about the pre-refresh file; they are not the current modelling input.
