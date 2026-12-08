@@ -151,7 +151,7 @@ def expanding_window_ardl_backtest(
         ).summary_frame(alpha=float(significance_level))
 
         ar_fit = AutoReg(
-            train_y, lags=benchmark_ar_lags, trend=trend, old_names=False
+            train_y, lags=benchmark_ar_lags, trend=trend
         ).fit()
         ar_prediction = ar_fit.get_prediction(
             start=origin,
