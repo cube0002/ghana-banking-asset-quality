@@ -1,10 +1,10 @@
 reference_month,project_csv_value_labelled_m2plus,official_m2plus_value,official_reserve_money_value,publication_vintage,match_assessment,official_source_url,notes
-2010-09,3149.77,11464,,,M2+ differs; later vintage differs too,https://www.bog.gov.gh/wp-content/uploads/2020/05/monetary-and-financial-developments-report-december-2010.pdf,December 2010 report records September M2+ as 11464; September 2011 report later records 11171, indicating revision
-2010-09,3149.77,11171,,,M2+ differs; later published vintage,https://www.bog.gov.gh/wp-content/uploads/2020/05/monetary-and-financial-developments-report-september-2011-1.pdf,September 2011 report reports revised September 2010 M2+ of 11171
-2011-09,4341.41,,,,Awaiting direct official cross-check,,
-2012-09,6481.85,20412,6482,July 2013,Project value matches RM to rounding; differs from M2+,https://www.bog.gov.gh/wp-content/uploads/2020/05/Monetary-and-Financial-Developments-Report-July-2013.pdf,BoG appendix reports M2+ 20412 and Reserve Money 6482
+2010-09,3149.77,11464,,,M2+ differs; later vintage differs too,https://www.bog.gov.gh/wp-content/uploads/2020/05/monetary-and-financial-developments-report-december-2010.pdf,December 2010 report records September M2+ as 11464; December 2011 report later records 11171 and RM 3148, indicating revision
+2010-09,3149.77,11171,3148,December 2011,Project value close to RM; differs from M2+,https://www.bog.gov.gh/wp-content/uploads/2020/05/monetary-and-financial-developments-report-december-2011.pdf,Raw value differs from rounded official RM by 1.77
+2011-09,4341.41,15851,4341,December 2011,Project value matches RM to rounding; differs from M2+,https://www.bog.gov.gh/wp-content/uploads/2020/05/monetary-and-financial-developments-report-december-2011.pdf,
+2012-09,6481.85,20412,6482,July 2013,Project value matches RM to rounding; differs from M2+,https://www.bog.gov.gh/wp-content/uploads/2020/05/Monetary-and-Financial-Developments-Report-July-2013.pdf,
 2013-09,7844.67,23998,,,M2+ differs; RM cross-check pending,https://www.bog.gov.gh/wp-content/uploads/2020/05/Monetary-Financial-Developments-July-2014.pdf,
-2014-09,10619.49,,,,Awaiting direct official cross-check,,
+2014-09,10619.49,32052,10619,November 2014,Project value matches RM to rounding; differs from M2+,https://www.bog.gov.gh/wp-content/uploads/2014/11/Monetary-and-Financial-Developments-November-2014.pdf,
 2015-09,11354.6,,,,Awaiting direct official cross-check,,
 2016-09,15398.54,,,,Awaiting direct official cross-check,,
 2017-09,17321.66,,,,Awaiting direct official cross-check,,
