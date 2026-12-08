@@ -242,3 +242,34 @@ def test_m2_plus_monthly_validation_matches_official_series_except_september():
             float(row["project_csv_m2plus"])
             - float(row["official_bog_m2plus"])
         ) > 1000
+
+
+
+def test_m2_plus_2019_2020_monthly_crosswalk_distinguishes_mapping_and_vintage():
+    """2019–2020 monthly checks should separate RM swaps from source revisions."""
+    crosswalk = (
+        ROOT / "data" / "audit" / "m2_plus_monthly_validation_2019_2020.csv"
+    )
+    with crosswalk.open(encoding="utf-8", newline="") as crosswalk_file:
+        rows = list(csv.DictReader(crosswalk_file))
+
+    assert len(rows) == 13
+    assessments = {}
+    for row in rows:
+        assessments[row["reference_month"]] = row["assessment"]
+
+    assert sum(
+        value == "Matches M2+ at project one-decimal precision"
+        for value in assessments.values()
+    ) == 10
+    assert {
+        month for month, value in assessments.items()
+        if value == "Matches Reserve Money; M2+ mapping error"
+    } == {"2019-09", "2020-09"}
+    assert assessments["2020-12"] == (
+        "Source-vintage discrepancy; investigate revision"
+    )
+
+    december = next(row for row in rows if row["reference_month"] == "2020-12")
+    assert float(december["absolute_difference_from_m2plus"]) == 42.70
+    assert december["publication_vintage"] == "March 2021 report"
