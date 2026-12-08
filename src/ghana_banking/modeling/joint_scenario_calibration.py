@@ -92,7 +92,7 @@ def calibrate_joint_historical_scenario_paths(
         raw = historical_exog[variable].astype(float)
         is_integrated = variable in integrated
         process = raw.diff().dropna() if is_integrated else raw
-        fitted = AutoReg(process, lags=1, trend="c", old_names=False).fit()
+        fitted = AutoReg(process, lags=1, trend="c").fit()
         phi = float(np.asarray(fitted.params)[-1])
         if not np.isfinite(phi) or abs(phi) >= 1:
             raise ValueError(f"AR(1) persistence for {variable!r} is not stationary.")
