@@ -172,8 +172,12 @@ def fit_ardl_bounds_model(
         nsim=nsim,
         seed=seed,
     )
-    lower_p = float(bounds.p_values["lower"])
-    upper_p = float(bounds.p_values["upper"])
+    # statsmodels 0.15 renamed BoundsTestResult.p_values to pvalue.
+    bounds_pvalues = getattr(bounds, "pvalue", None)
+    if bounds_pvalues is None:
+        bounds_pvalues = bounds.p_values
+    lower_p = float(bounds_pvalues["lower"])
+    upper_p = float(bounds_pvalues["upper"])
     if upper_p < alpha:
         decision = "evidence_of_level_relationship"
     elif lower_p > alpha:
