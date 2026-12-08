@@ -3,14 +3,14 @@ reference_month,project_csv_value_labelled_m2plus,official_m2plus_value,official
 2010-09,3149.77,11171,3148,December 2011,Project value close to RM; differs from M2+,https://www.bog.gov.gh/wp-content/uploads/2020/05/monetary-and-financial-developments-report-december-2011.pdf,Raw value differs from rounded official RM by 1.77
 2011-09,4341.41,15851,4341,December 2011,Project value matches RM to rounding; differs from M2+,https://www.bog.gov.gh/wp-content/uploads/2020/05/monetary-and-financial-developments-report-december-2011.pdf,
 2012-09,6481.85,20412,6482,July 2013,Project value matches RM to rounding; differs from M2+,https://www.bog.gov.gh/wp-content/uploads/2020/05/Monetary-and-Financial-Developments-Report-July-2013.pdf,
-2013-09,7844.67,23998,,,M2+ differs; RM cross-check pending,https://www.bog.gov.gh/wp-content/uploads/2020/05/Monetary-Financial-Developments-July-2014.pdf,
+2013-09,7844.67,23998,7844.7,Q3 2013 Quarterly Bulletin,Project value matches RM to rounding; differs from M2+,https://www.bog.gov.gh/wp-content/uploads/2019/07/Q3-2013.pdf,
 2014-09,10619.49,32052,10619,November 2014,Project value matches RM to rounding; differs from M2+,https://www.bog.gov.gh/wp-content/uploads/2014/11/Monetary-and-Financial-Developments-November-2014.pdf,
 2015-09,11354.6,39524.6,11354.6,Q3 2015 Quarterly Bulletin,Exact match to RM; differs from M2+,https://www.bog.gov.gh/wp-content/uploads/2019/07/Q3-2015.pdf,Official Table 4.1 reports September 2015 Reserve Money 11354.6 and M2+ 39524.6
-2016-09,15398.54,48344.65,,,M2+ differs; RM cross-check pending,https://www.bog.gov.gh/wp-content/uploads/2019/07/Statistical-Bulletin-Quarter-3-2017-TABLES-1.pdf,
-2017-09,17321.66,59491.10,,,M2+ differs; RM cross-check pending,https://www.bog.gov.gh/wp-content/uploads/2019/07/Statistical-Bulletin-Quarter-3-2017-TABLES-1.pdf,
+2016-09,15398.54,48344.65,15398.54,December 2017 Monthly Statistical Bulletin,Exact match to RM; differs from M2+,https://www.bog.gov.gh/wp-content/uploads/2019/07/Statistical_Bulletin_December_2017-1.pdf,
+2017-09,17321.66,59491.10,17321.66,December 2017 Monthly Statistical Bulletin,Exact match to RM; differs from M2+,https://www.bog.gov.gh/wp-content/uploads/2019/07/Statistical_Bulletin_December_2017-1.pdf,
 2018-09,20196.06,73821.71,20196.06,September 2018 Monthly Statistical Bulletin,Exact match to RM; differs from M2+,https://www.bog.gov.gh/wp-content/uploads/2019/07/Statistical-Bulletin-September-2018-1.pdf,Monetary Survey Table 1 reports September 2018 total liabilities/M2+ 73821.71 and Reserve Money 20196.06
-2019-09,23027.84,85873.1,,,M2+ differs; RM cross-check pending,https://www.bog.gov.gh/wp-content/uploads/2022/03/Monetary-and-Financial-Developments-November-2020.pdf,
-2020-09,30338.05,109134.4,,,M2+ differs; RM cross-check pending,https://www.bog.gov.gh/wp-content/uploads/2022/03/Monetary-and-Financial-Developments-November-2020.pdf,
+2019-09,23027.84,85873.1,23027.84,Q3 2020 Quarterly Bulletin,Exact match to RM; differs from M2+,https://www.bog.gov.gh/wp-content/uploads/2021/02/THIRD_QUARTER_BULLETIN-2020.pdf,
+2020-09,30338.05,109134.4,30338.05,Q3 2020 Quarterly Bulletin,Exact match to RM; differs from M2+,https://www.bog.gov.gh/wp-content/uploads/2021/02/THIRD_QUARTER_BULLETIN-2020.pdf,
 2021-09,39156.13,124596.60,39156.13,March 2022,Exact match to RM; differs from M2+,https://www.bog.gov.gh/wp-content/uploads/2022/04/Monetary-Policy-Report-March-2022.pdf,
 2022-09,53503.9,160157.59,53503.90,BoG Monetary Survey,Exact match to RM; differs from M2+,https://www.bog.gov.gh/economic-data/monetary-survey/,
 2023-09,63496.22,219162.17,63496.22,November 2023,Exact match to RM; differs from M2+,https://www.bog.gov.gh/wp-content/uploads/2023/12/Monetary-Policy-Report-November-2023.pdf,
