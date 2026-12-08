@@ -114,7 +114,7 @@ def expanding_window_ar_backtest(
         training = data.iloc[:origin]
         for variable in data.columns:
             series = training[variable].astype(float)
-            fitted = AutoReg(series, lags=lag_order, trend=trend, old_names=False).fit()
+            fitted = AutoReg(series, lags=lag_order, trend=trend).fit()
             prediction = fitted.get_prediction(
                 start=origin,
                 end=origin + max_horizon - 1,
