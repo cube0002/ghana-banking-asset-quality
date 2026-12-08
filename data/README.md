@@ -22,11 +22,11 @@ The source files include metadata rows after the observations. The loader identi
 |---|---|---|---|---|---|
 | Monetary Policy Rate (%) | GHA_INR_1 | Monetary policy interest rate | Percent p.a. | Monthly | Bank of Ghana |
 | Consumer Price Index, All Items | GH_PRI_1 | Consumer price index | Index (2021=100) | Monthly | Ghana Statistical Service |
-| USD Exchange Rate, monthly averages | GHA_EXR_1 | Ghana cedi per US dollar | GHS/USD | Monthly | Bank of Ghana |
+| USD Exchange Rate, monthly averages | GHA_EXR-05 | Ghana cedi per US dollar (portal label: GHC per Foreign Currency) | GHS/USD | Monthly | Bank of Ghana |
 | Total Liquidity (M2+) | GHA_MAG_8 | Broad money aggregate | GHS million | Monthly | Bank of Ghana |
 | Gold Price (Realised Gold Price) | GHA_CMP_06 | Gold price | USD/fine ounce | Monthly | Reuters |
-| Return on Assets | GHA_FSI_2 | Banking-sector return on assets | Percent | Monthly | Bank of Ghana |
-| Non Performing Loan Ratio | GHA_FSI_1 | Non-performing loans ratio | Percent | Monthly | Bank of Ghana |
+| Return on Assets | GHA_FSI_5 | Banking-sector return on assets | Percent | Monthly | Bank of Ghana |
+| Non Performing Loan Ratio | GHA_FSI_2 | Non-performing loans ratio | Percent | Monthly | Bank of Ghana |
 | Capital Adequacy Ratio | GHA_FSI_5 | Capital adequacy ratio | Percent | Monthly | Bank of Ghana |
 | Gross Domestic Product (GDP), production, real | GHA_NAT_1 | Real GDP at 2013 prices | GHS million | Quarterly | Ghana Statistical Service |
 
@@ -109,3 +109,20 @@ The three snapshots form two adjacent comparisons:
 All matched values are identical at the one-decimal precision displayed in the PDFs. This is evidence of consistency between the three publicly posted files at displayed precision; it does not prove that no underlying revisions occurred below that precision or that the PDFs are final versions. All three PDFs carry a DRAFT watermark despite being hosted in the BoG publication archive. Treat these as archived official-site publication vintages with an explicit draft-status caveat, not as certified final data.
 
 The adjacent comparisons and July-to-November overlap are covered by regression tests. All source files remain separately attributed and unchanged.
+
+
+## December 2026 Bank of Ghana Database Portal refresh
+
+The portal export supplied on 8 December 2026 is preserved verbatim at `raw/bog_database_portal_export_2026-12-08.csv`. The normalized `raw/data_first.csv` is rebuilt from that export in the project's established column order and date format. It contains 248 monthly observations from January 2006 through August 2026 across the eight variables. The monthly clean and GDP-joined master outputs have also been regenerated from the refreshed monthly source and the existing quarterly GDP source.
+
+The overlap comparison covers all 192 months from January 2010 through December 2025. Summary and observation-level comparisons are in `audit/monthly_series_reconciliation_summary_2026-12-08.csv` and `audit/monthly_series_reconciliation_2026-12-08.csv`.
+
+Key reconciliation findings:
+
+- Monetary Policy Rate and CPI match the previous project file exactly in all 192 overlapping months.
+- ROA, NPL and CAR differ by no more than 0.005 percentage points, consistent with the precision shown in the portal export.
+- M2+ now has a complete monthly history in the export. The old file's September values were mis-mapped; the new export provides the M2+ series instead. The old November and December 2025 gaps are also populated. September 2025 and a small number of other months show vintage differences.
+- The exchange-rate series mnemonic changed from `GHA_EXR_1` in the old file to `GHA_EXR-05` in the portal export. There are 110 overlapping-month differences greater than 0.1 GHS/USD, including 14 greater than 1 GHS/USD. Do not interpret these as simple rounding differences; verify the indicator definition and continuity before using the historical FX series in a final model.
+- Gold-price differences are concentrated in four 2023 observations (all other overlapping values are exact or within 0.1); the new export also supplies November and December 2025. The portal metadata says the series' first observation is January 2010, despite values being present in the export from January 2006. Retain the exported values but flag this metadata inconsistency.
+
+The monthly indicator source now ends in August 2026. The quarterly GDP source remains 2006Q1–2025Q3, so any merged model dataset requiring GDP ends at July 2025 after monthly alignment. Do not describe the monthly source's August 2026 endpoint as the endpoint of GDP-based model samples.
