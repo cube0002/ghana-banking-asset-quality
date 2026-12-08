@@ -1,0 +1,23 @@
+reference_month,project_csv_m2plus,official_bog_m2plus,official_bog_reserve_money,absolute_difference_from_m2plus,assessment,source_url
+2021-01,117976.8,117976.85,36117.25,0.05,Matches M2+ at project one-decimal precision,https://www.bog.gov.gh/economic-data/monetary-survey/
+2021-02,118467.5,118467.48,35439.73,0.02,Matches M2+ at project one-decimal precision,https://www.bog.gov.gh/economic-data/monetary-survey/
+2021-03,119445.2,119445.22,34904.63,0.02,Matches M2+ at project one-decimal precision,https://www.bog.gov.gh/economic-data/monetary-survey/
+2021-04,118933.8,118933.79,35293.96,0.01,Matches M2+ at project one-decimal precision,https://www.bog.gov.gh/economic-data/monetary-survey/
+2021-05,120451.5,120451.55,36597.91,0.05,Matches M2+ at project one-decimal precision,https://www.bog.gov.gh/economic-data/monetary-survey/
+2021-06,121891.3,121891.32,36063.64,0.02,Matches M2+ at project one-decimal precision,https://www.bog.gov.gh/economic-data/monetary-survey/
+2021-07,122643.8,122643.76,39878.74,0.04,Matches M2+ at project one-decimal precision,https://www.bog.gov.gh/economic-data/monetary-survey/
+2021-08,123548.6,123548.57,37557.02,0.03,Matches M2+ at project one-decimal precision,https://www.bog.gov.gh/economic-data/monetary-survey/
+2021-09,39156.13,124596.6,39156.13,85440.47,Matches Reserve Money; M2+ mapping error,https://www.bog.gov.gh/economic-data/monetary-survey/
+2021-10,129231,129231.01,39785.36,0.01,Matches M2+ at project one-decimal precision,https://www.bog.gov.gh/economic-data/monetary-survey/
+2021-11,131645.9,131645.92,40353.04,0.02,Matches M2+ at project one-decimal precision,https://www.bog.gov.gh/economic-data/monetary-survey/
+2021-12,135555.7,135555.75,43244.9,0.05,Matches M2+ at project one-decimal precision,https://www.bog.gov.gh/economic-data/monetary-survey/
+2022-01,137474.3,137474.29,44963.72,0.01,Matches M2+ at project one-decimal precision,https://www.bog.gov.gh/economic-data/monetary-survey/
+2022-02,139444.4,139444.38,43197.72,0.02,Matches M2+ at project one-decimal precision,https://www.bog.gov.gh/economic-data/monetary-survey/
+2022-03,142729.1,142729.13,44866.58,0.03,Matches M2+ at project one-decimal precision,https://www.bog.gov.gh/economic-data/monetary-survey/
+2022-04,142563.7,142563.67,47215.05,0.03,Matches M2+ at project one-decimal precision,https://www.bog.gov.gh/economic-data/monetary-survey/
+2022-05,142642.8,142642.75,46616.21,0.05,Matches M2+ at project one-decimal precision,https://www.bog.gov.gh/economic-data/monetary-survey/
+2022-06,145156.9,145156.93,48237.98,0.03,Matches M2+ at project one-decimal precision,https://www.bog.gov.gh/economic-data/monetary-survey/
+2022-07,150415.5,150415.5,49549.65,0.00,Matches M2+ at project one-decimal precision,https://www.bog.gov.gh/economic-data/monetary-survey/
+2022-08,152455.8,152455.83,49977.35,0.03,Matches M2+ at project one-decimal precision,https://www.bog.gov.gh/economic-data/monetary-survey/
+2022-09,53503.9,160157.59,53503.9,106653.69,Matches Reserve Money; M2+ mapping error,https://www.bog.gov.gh/economic-data/monetary-survey/
+2022-10,187659.2,187659.2,64737.95,0.00,Matches M2+ at project one-decimal precision,https://www.bog.gov.gh/economic-data/monetary-survey/
