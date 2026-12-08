@@ -499,48 +499,6 @@ pip install -e ".[dev]"
 The diagnostics notebook does not automatically assign integration orders or select a final econometric model. Review deterministic terms, test conflicts, outlier flags and structural-break evidence before enabling its optional VAR lag-order cell. Its results are diagnostics, not causal findings.
 
 
-### Load the November 2026 Bank of Ghana publication snapshot
-
-The official BoG November 2026 summary PDF has been transcribed into a separate, source-attributed CSV. It covers October 2025 to October 2026 and should be treated as a rounded publication snapshot, not a live feed.
-
-```python
-from ghana_banking.data import load_bog_summary_snapshot
-
-fsi = load_bog_summary_snapshot(
-    "data/raw/bog_summary_nov_2026.csv"
-)
-print(fsi.tail())
-```
-
-The loader validates dates, numeric values, source attribution and duplicate month-indicator rows. The snapshot is kept separate from the original monthly macro dataset. An overlap test checks that CAR, NPL and ROA for October–December 2025 agree with the original source after rounding to the one-decimal precision used in the BoG publication. The comparison is a consistency check, not a full historical-series reconciliation.
-
-
-### Compare Bank of Ghana publication vintages
-
-I am adding a revision-audit step so a new BoG publication does not silently replace an earlier vintage. Keep each downloaded or transcribed publication as a separate CSV, then compare the two versions:
-
-```python
-from ghana_banking.data import (
-    load_bog_summary_snapshot,
-    build_bog_revision_report,
-)
-
-# The July 2026 vintage is included as a separate source snapshot.
-previous = load_bog_summary_snapshot(
-    "data/raw/bog_summary_sep_2026.csv"
-)
-current = load_bog_summary_snapshot(
-    "data/raw/bog_summary_nov_2026.csv"
-)
-revisions = build_bog_revision_report(previous, current)
-print(revisions[revisions["Observation Status"] != "unchanged"])
-```
-
-The report joins on observation date and indicator code. It labels observations as `revised`, `unchanged`, `added` or `removed`, reports the numeric change, retains both publication dates and source URLs, and flags changes to indicator labels or units. The optional `tolerance` argument can treat small rounding differences as unchanged.
-
-This is a vintage comparison, not a claim that every difference is a statistical revision: additions and removals can reflect changed publication coverage, and metadata changes need substantive review. The repository now contains July, September and November 2026 snapshots. All three PDFs are hosted in the official BoG publication archive, but each carries a DRAFT watermark; the caveat is retained in each CSV's source note. The adjacent July–September and September–November comparisons each have 121 matched date-indicator observations, and the July–November comparison has 99. All matched values agree exactly at one-decimal precision. This supports cross-publication consistency, not proof that unrounded data were never revised or that these are final certified releases.
-
-
 ## Univariate AR forecast benchmark and prediction intervals
 
 The expanding-window AR benchmark provides a univariate autoregressive
