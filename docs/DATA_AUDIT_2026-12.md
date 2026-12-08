@@ -4,7 +4,9 @@
 **Branch:** `portfolio/research-overhaul`  
 **Status:** Updated after the 8 December 2026 Bank of Ghana Database Portal export; the original comparison below is retained as a historical audit of the pre-refresh file.
 
-**Important:** Sections 2–5 describe the pre-refresh 2010–2025 file and its then-current M2+ quarantine. Section 7 supersedes those operational decisions using the full portal export; the refreshed source file is now used for the project.\n\n## 1. Scope
+**Important:** Sections 2–5 describe the pre-refresh 2010–2025 file and its then-current M2+ quarantine. Section 7 supersedes those operational decisions using the full portal export; the refreshed source file is now used for the project.
+
+## 1. Scope
 
 This audit checks the raw monthly file `data/raw/data_first.csv` and compares selected observations with Bank of Ghana statistical publications. It is a source-integrity review, not an econometric results report.
 
