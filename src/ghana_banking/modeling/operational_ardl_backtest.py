@@ -163,7 +163,7 @@ def expanding_window_operational_ardl_backtest(
             lag = lag_map[variable]
             if len(model_series) <= lag + 3:
                 raise ValueError(f"Insufficient training observations for macro model {variable!r}.")
-            macro_fit = AutoReg(model_series, lags=lag, trend="c", old_names=False).fit()
+            macro_fit = AutoReg(model_series, lags=lag, trend="c").fit()
             macro_prediction = np.asarray(
                 macro_fit.predict(start=len(model_series), end=len(model_series) + len(future_index) - 1),
                 dtype=float,
@@ -198,7 +198,7 @@ def expanding_window_operational_ardl_backtest(
             dynamic=True,
             exog_oos=macro_path,
         ).summary_frame(alpha=float(significance_level))
-        ar_fit = AutoReg(train_y, lags=benchmark_ar_lags, trend=trend, old_names=False).fit()
+        ar_fit = AutoReg(train_y, lags=benchmark_ar_lags, trend=trend).fit()
         ar_prediction = ar_fit.get_prediction(
             start=origin,
             end=origin + len(future_index) - 1,
