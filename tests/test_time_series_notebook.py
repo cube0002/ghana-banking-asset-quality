@@ -1,6 +1,7 @@
 """Structural checks for reproducible research notebooks."""
 
 import ast
+import csv
 import json
 from pathlib import Path
 
@@ -166,3 +167,38 @@ def test_m2_plus_is_quarantined_pending_source_reconciliation():
     assert 'core_levels["log M2+"]' not in all_source
     assert 'candidate_changes["M2+ growth' not in all_source
     assert "Quarantined pending reconciliation" in all_source
+
+
+
+def test_m2_plus_september_crosswalk_confirms_historical_rm_mapping():
+    """The 2011–2023 September values map to RM, while 2024–2025 match M2+."""
+    crosswalk = ROOT / "data" / "audit" / "m2_plus_september_reconciliation.csv"
+    with crosswalk.open(encoding="utf-8", newline="") as crosswalk_file:
+        rows = list(csv.DictReader(crosswalk_file))
+
+    historical_rows = {
+        row["reference_month"]: row
+        for row in rows
+        if "2011-09" <= row["reference_month"] <= "2023-09"
+    }
+    assert len(historical_rows) == 13
+
+    for reference_month, row in historical_rows.items():
+        project_value = float(row["project_csv_value_labelled_m2plus"])
+        official_m2plus = float(row["official_m2plus_value"])
+        official_rm = float(row["official_reserve_money_value"])
+
+        assert abs(project_value - official_rm) <= 0.5, reference_month
+        assert abs(project_value - official_m2plus) > 1000, reference_month
+        assert row["official_source_url"]
+
+    for reference_month in ("2024-09", "2025-09"):
+        row = next(
+            row for row in rows if row["reference_month"] == reference_month
+        )
+        project_value = float(row["project_csv_value_labelled_m2plus"])
+        official_m2plus = float(row["official_m2plus_value"])
+        official_rm = float(row["official_reserve_money_value"])
+
+        assert abs(project_value - official_m2plus) < 0.01
+        assert abs(project_value - official_rm) > 1000
