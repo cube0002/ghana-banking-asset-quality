@@ -42,6 +42,9 @@ The monthly source file contains observations from January 2010 to December 2025
 
 See data/README.md for the variable dictionary and source notes.
 
+The current raw-data audit found that September 2021–2023 values in the field labelled M2+ match Bank of Ghana Reserve Money figures rather than Total Liquidity (M2+). M2+ is therefore excluded from the formal modelling diagnostics pending full historical reconciliation. See [the raw-data audit](docs/DATA_AUDIT_2026-12.md); the source values have not been silently altered.
+
+
 ### Frequency and measurement
 
 Most banking and macro-financial series are monthly, while real GDP is quarterly. The current monthly preparation workflow converts quarterly GDP to a monthly index by linear interpolation so that it can be aligned with monthly indicators. Those interpolated values are estimates between quarterly observations; they are **not observed monthly GDP**. I have also added `load_quarterly_gdp()` to preserve the original quarterly observations for analysis at their source frequency. This allows me to compare a quarterly specification with monthly workflows rather than treating interpolated GDP as genuine monthly information.
