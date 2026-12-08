@@ -68,6 +68,24 @@ The diagnostics notebook now exports the suspicious September observations, thei
 4. Only after reconciliation, rebuild M2+ growth and rerun the unit-root, break and model-eligibility diagnostics.
 5. Keep the two November–December 2025 M2+ gaps missing unless an authoritative release supplies the observations.
 
-## 6. Reproducibility boundary
+## 7. Extended September cross-check
+
+The suspicious pattern is not confined to the three years in the initial check. The raw September values for 2010–2023 are listed in `data/audit/m2_plus_september_reconciliation.csv`. Seven years have direct official M2+ level comparisons located so far:
+
+| September | Project CSV value labelled M2+ | Official M2+ | Evidence |
+|---|---:|---:|---|
+| 2010 | 3,149.77 | 11,171.00 | BoG September 2011 monetary report |
+| 2013 | 7,844.67 | 23,998.00 | BoG July 2014 monetary report |
+| 2019 | 23,027.84 | 85,873.10 | BoG November 2020 monetary report |
+| 2020 | 30,338.05 | 109,134.40 | BoG November 2020 monetary report |
+| 2021 | 39,156.13 | 124,596.60 | BoG March 2022 monetary policy report |
+| 2022 | 53,503.90 | 160,157.59 | BoG Monetary Survey time-series table |
+| 2023 | 63,496.22 | 219,162.17 | BoG November 2023 monetary policy report |
+
+For September 2021–2023, the project CSV values also exactly match the official Reserve Money (RM) observations. This confirms a specific M2+/RM mapping error in those three years. For the other cross-checked years, the M2+ mismatch is confirmed but the exact Reserve Money match has not yet been established. The remaining six September years (2011, 2012, 2014–2018) remain pending direct official cross-checks. The full crosswalk records blanks rather than inferred or interpolated values.
+
+The official sources are linked row-by-row in the CSV. These point-in-time cross-checks are sufficient to keep the entire September 2010–2023 block quarantined, but not to fill in replacement values. The raw series must remain unchanged until the complete monthly source series has been recovered and reconciled.
+
+## 8. Reproducibility boundary
 
 The raw CSV and quarterly GDP source have not been edited. This audit is based on parsing the repository's raw monthly file and checking selected values against the cited Bank of Ghana publications. The notebook has been updated to quarantine M2+, but a full local notebook execution and empirical test run are still required before its generated outputs can be treated as reproduced results.
