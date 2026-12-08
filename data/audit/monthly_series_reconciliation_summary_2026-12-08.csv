@@ -1,9 +1,9 @@
 variable,previous_mnemonic,portal_mnemonic,overlap_months,both_observed,missing_previous,missing_portal,exact_matches,nonzero_abs_diff_le_0_01,abs_diff_0_01_to_0_1,abs_diff_gt_0_1,abs_diff_gt_1,max_absolute_difference,mean_absolute_difference,assessment
-Monetary Policy Rate (%),GHA_INR_1,Parent Mnemonic,192,192,0,0,192,0,0,0,0,0,0,
-"Consumer Price Index, All Items",GH_PRI_1,Databank,192,192,0,0,192,0,0,0,0,0,0,
-"USD Exchange Rate, monthly averages",GHA_EXR_1,Units of Measure,192,192,0,0,0,9,73,110,14,2.3232,0.29984687,Mnemonic changed from GHA_EXR_1 to GHA_EXR-05; series definition/continuity requires review.
-Total Liquidity (M2+),GHA_MAG_8,Data Family,192,190,2,0,29,18,126,17,15,155665.95,3778.85741684,September mapping corrected in portal export; Nov-Dec 2025 gaps supplied; Sep-2025 and two small vintage differences remain.
-Gold Price (Realised Gold Price),GHA_CMP_06,Data Source,192,190,2,0,161,2,23,4,3,7,0.10331579,Four 2023 observations differ by more than 0.1; Nov-Dec 2025 gaps supplied; metadata first-observation date conflicts with earlier values in export.
-Return on Assets,GHA_FSI_5,Frequency,192,192,0,0,1,191,0,0,0,0.005,0.0022467,Differences no larger than 0.005 percentage points; consistent with displayed precision.
-Non Performing Loan Ratio,GHA_FSI_2,First Observation,192,192,0,0,20,172,0,0,0,0.005,0.00221359,Differences no larger than 0.005 percentage points; consistent with displayed precision.
-Capital Adequacy Ratio,GHA_FSI_1,,192,192,0,0,27,165,0,0,0,0.00497691,0.00222977,Differences no larger than 0.005 percentage points; consistent with displayed precision.
+Monetary Policy Rate (%),GHA_INR_1,GHA_INR_1,192,192,0,0,192,0,0,0,0,0,0,
+"Consumer Price Index, All Items",GH_PRI_1,GH_PRI_1,192,192,0,0,192,0,0,0,0,0,0,
+"USD Exchange Rate, monthly averages",GHA_EXR_1,GHA_EXR-05,192,192,0,0,0,9,73,110,14,2.3232,0.29984687,Mnemonic changed from GHA_EXR_1 to GHA_EXR-05; series definition/continuity requires review.
+Total Liquidity (M2+),GHA_MAG_8,GHA_MAG_8,192,190,2,0,29,18,126,17,15,155665.95,3778.85741684,September mapping corrected in portal export; Nov-Dec 2025 gaps supplied; Sep-2025 and two small vintage differences remain.
+Gold Price (Realised Gold Price),GHA_CMP_06,GHA_CMP_06,192,190,2,0,161,2,23,4,3,7,0.10331579,Four 2023 observations differ by more than 0.1; Nov-Dec 2025 gaps supplied; metadata first-observation date conflicts with earlier values in export.
+Return on Assets,GHA_FSI_5,GHA_FSI_5,192,192,0,0,1,191,0,0,0,0.005,0.0022467,Differences no larger than 0.005 percentage points; consistent with displayed precision.
+Non Performing Loan Ratio,GHA_FSI_2,GHA_FSI_2,192,192,0,0,20,172,0,0,0,0.005,0.00221359,Differences no larger than 0.005 percentage points; consistent with displayed precision.
+Capital Adequacy Ratio,GHA_FSI_1,GHA_FSI_1,192,192,0,0,27,165,0,0,0,0.00497691,0.00222977,Differences no larger than 0.005 percentage points; consistent with displayed precision.
