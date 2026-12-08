@@ -69,7 +69,7 @@ The diagnostics notebook now exports the suspicious September observations, thei
 4. Only after reconciliation, rebuild M2+ growth and rerun the unit-root, break and model-eligibility diagnostics.
 5. Keep the two November–December 2025 M2+ gaps missing unless an authoritative release supplies the observations.
 
-## 7. Extended September cross-check
+## 6. Extended September cross-check
 
 The suspicious pattern is not confined to the three years in the initial check. The raw September values for 2010–2023 are listed in `data/audit/m2_plus_september_reconciliation.csv`. Twelve distinct years have direct official M2+ level comparisons located so far:
 
@@ -92,6 +92,6 @@ For September 2011, 2012 and 2014, the project values match Reserve Money to rou
 
 The official sources are linked row-by-row in the CSV. These point-in-time cross-checks are sufficient to keep the entire September 2010–2023 block quarantined, but not to fill in replacement values. The raw series must remain unchanged until the complete monthly source series has been recovered and reconciled.
 
-## 8. Reproducibility boundary
+## 7. Reproducibility boundary
 
 The raw CSV and quarterly GDP source have not been edited. This audit is based on parsing the repository's raw monthly file and checking selected values against the cited Bank of Ghana publications. The notebook has been updated to quarantine M2+, but a full local notebook execution and empirical test run are still required before its generated outputs can be treated as reproduced results.
