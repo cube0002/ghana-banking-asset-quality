@@ -15,9 +15,6 @@ The source files include metadata rows after the observations. The loader identi
 - `audit/m2_plus_monthly_validation_2021_2022.csv`: historical month-by-month comparison of the pre-refresh project M2+ series with the Bank of Ghana Monetary Survey for 2021 and January–October 2022.
 - `audit/monthly_series_reconciliation_2026-12-08.csv`: observation-level comparison of all eight monthly series across the 192-month overlap with the December 2026 portal export.
 - `audit/monthly_series_reconciliation_summary_2026-12-08.csv`: variable-level summary of the same comparison.
-- `raw/bog_summary_jul_2026.csv`: manually transcribed July 2026 Bank of Ghana banking-sector indicator vintage, covering June 2025–June 2026. The PDF is publicly posted on the official BoG website but carries a DRAFT watermark; this status is retained in each row's source note.
-- `raw/bog_summary_sep_2026.csv`: manually transcribed September 2026 BoG vintage, covering August 2025–August 2026. Its PDF also carries a DRAFT watermark.
-- `raw/bog_summary_nov_2026.csv`: manually transcribed monthly banking-sector indicators from the Bank of Ghana's 17 November 2026 Summary of Economic and Financial Data, covering October 2025–October 2026. Its PDF also carries a DRAFT watermark. Each observation retains the publication date and official PDF URL.
 
 ## Variable dictionary
 
@@ -85,33 +82,6 @@ The FSI connector uses the official GSS StatsBank table `Search Bar/-/financial_
 **Comparability warning:** the Bank of Ghana states that CAR from April 2023 is adjusted for regulatory reliefs. Its July 2025 publication reports June 2025 CAR of 19.7%, CAR without regulatory reliefs of 18.2%, NPL of 23.1%, NPL excluding the loss category of 8.5%, ROA before tax of 5.6%, and ROE after tax of 32.2%. These definitions are not interchangeable. A time-series analysis must preserve the relief-adjusted CAR break and must not substitute the adjusted NPL measure for headline NPL.
 
 The selected StatsBank table advertises 222 monthly periods beginning January 2006 and ending June 2024. The alternative nine-indicator table advertises 216 months ending December 2023. The connector now targets the newer table and maps descriptive labels to stable indicator codes. The selected source is a data-extraction prototype until its API response and overlapping observations are reconciled with BoG monthly publications. BoG notes that data are subject to revision.
-
-
-## Bank of Ghana November 2026 publication snapshot
-
-I have added `raw/bog_summary_nov_2026.csv`, a separate publication snapshot transcribed from the Bank of Ghana's [November 2026 Summary of Economic and Financial Data](https://www.bog.gov.gh/wp-content/uploads/2026/11/Summary-of-Economic-and-Financial-Data-November-2026.pdf), published 17 November 2026. It contains 11 banking-sector indicators for each month from October 2025 through October 2026 (143 rows). The source publication reports values to one decimal place and states that data are subject to revision.
-
-The snapshot includes headline and adjusted NPL, headline and regulatory-relief-excluded CAR, profitability, liquidity and efficiency measures. It is deliberately stored separately: it does not overwrite `data_first.csv`, because the latter also contains macroeconomic variables and more precise historical observations. Use `load_bog_summary_snapshot()` to load and validate the snapshot while retaining its source metadata.
-
-### Initial overlap check
-
-For October–December 2025, the original monthly file's CAR, NPL and ROA values round to the one-decimal figures in the November 2026 BoG publication. This is a useful consistency check, not proof that the complete historical series is identical. The publication snapshot should be treated as a rounded, later-vintage reference, and the original values should remain intact until the full series is reconciled.
-
-The snapshot is manually transcribed from the cited PDF; it is not yet an automated PDF ingestion pipeline or a live feed. Future updates should add a new dated snapshot and compare revisions rather than silently replace prior values.
-
-
-### Publication-vintage overlap check (July vs November 2026)
-
-I have archived the July 2026 BoG summary as a separate vintage rather than treating the November release as the only available snapshot. The July PDF is hosted on the official BoG website and states a 21 July 2026 release date, but it also carries a DRAFT watermark. That caveat is recorded in the CSV and must remain visible when interpreting the comparison.
-
-The three snapshots form two adjacent comparisons:
-- July to September: 11 overlapping months (August 2025–June 2026) × 11 indicators = 121 matched observations.
-- September to November: 11 overlapping months (October 2025–August 2026) × 11 indicators = 121 matched observations.
-- July to November: nine overlapping months (October 2025–June 2026) × 11 indicators = 99 matched observations.
-
-All matched values are identical at the one-decimal precision displayed in the PDFs. This is evidence of consistency between the three publicly posted files at displayed precision; it does not prove that no underlying revisions occurred below that precision or that the PDFs are final versions. All three PDFs carry a DRAFT watermark despite being hosted in the BoG publication archive. Treat these as archived official-site publication vintages with an explicit draft-status caveat, not as certified final data.
-
-The adjacent comparisons and July-to-November overlap are covered by regression tests. All source files remain separately attributed and unchanged.
 
 
 ## December 2026 Bank of Ghana Database Portal refresh
