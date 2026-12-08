@@ -37,7 +37,7 @@ The source files include metadata rows after the observations. The loader identi
 
 The banking indicators are monthly. GDP is quarterly. The current loader linearly interpolates GDP onto month-start dates to permit a monthly merge. This is a convenience for exploratory alignment, not a formal temporal-disaggregation procedure. Interpolated GDP values are estimates and should not be described as observed monthly output.
 
-Some monthly series have missing observations near the end of the sample. Do not assume that every model uses the full source-file date range; inspect the effective sample after selecting variables and handling missing values.
+The December 2026 portal export contains no blank values across its 248 monthly rows. Still inspect the effective estimation sample after selecting variables and applying transformations; GDP has a shorter source window.
 
 ## Sources and refresh readiness
 
