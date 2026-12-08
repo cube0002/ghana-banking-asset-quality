@@ -2,7 +2,8 @@
 
 This directory separates the downloaded source files from the prepared analysis dataset.
 
-- `raw/data_first.csv`: monthly banking and macro-financial indicators.
+- `raw/data_first.csv`: standardized monthly banking and macro-financial indicators.
+- `raw/bog_database_portal_export_2026-12-08.csv`: archived original portal export used for the December 2026 refresh.
 - `raw/data_first2.csv`: quarterly real GDP observations.
 - `processed/ghana_banking_master.csv`: a prepared dataset retained from the original workflow.
 
@@ -11,7 +12,9 @@ The source files include metadata rows after the observations. The loader identi
 - `raw/bog_financial_soundness.csv`: historical monthly Bank of Ghana financial soundness indicators from the GSS StatsBank mirror (experimental connector; kept separate from the original monthly macro file).
 - `audit/m2_plus_september_reconciliation.csv`: selected official M2+ and Reserve Money comparisons for September 2010–2025.
 - `audit/m2_plus_monthly_validation_2018_2020.csv`: selected monthly comparisons against Bank of Ghana monetary reports for August–September 2018, selected 2019 months, and January–October/December 2020.
-- `audit/m2_plus_monthly_validation_2021_2022.csv`: month-by-month comparison of project M2+ with the Bank of Ghana Monetary Survey for 2021 and January–October 2022.
+- `audit/m2_plus_monthly_validation_2021_2022.csv`: historical month-by-month comparison of the pre-refresh project M2+ series with the Bank of Ghana Monetary Survey for 2021 and January–October 2022.
+- `audit/monthly_series_reconciliation_2026-12-08.csv`: observation-level comparison of all eight monthly series across the 192-month overlap with the December 2026 portal export.
+- `audit/monthly_series_reconciliation_summary_2026-12-08.csv`: variable-level summary of the same comparison.
 - `raw/bog_summary_jul_2026.csv`: manually transcribed July 2026 Bank of Ghana banking-sector indicator vintage, covering June 2025–June 2026. The PDF is publicly posted on the official BoG website but carries a DRAFT watermark; this status is retained in each row's source note.
 - `raw/bog_summary_sep_2026.csv`: manually transcribed September 2026 BoG vintage, covering August 2025–August 2026. Its PDF also carries a DRAFT watermark.
 - `raw/bog_summary_nov_2026.csv`: manually transcribed monthly banking-sector indicators from the Bank of Ghana's 17 November 2026 Summary of Economic and Financial Data, covering October 2025–October 2026. Its PDF also carries a DRAFT watermark. Each observation retains the publication date and official PDF URL.
@@ -27,7 +30,7 @@ The source files include metadata rows after the observations. The loader identi
 | Gold Price (Realised Gold Price) | GHA_CMP_06 | Gold price | USD/fine ounce | Monthly | Reuters |
 | Return on Assets | GHA_FSI_5 | Banking-sector return on assets | Percent | Monthly | Bank of Ghana |
 | Non Performing Loan Ratio | GHA_FSI_2 | Non-performing loans ratio | Percent | Monthly | Bank of Ghana |
-| Capital Adequacy Ratio | GHA_FSI_5 | Capital adequacy ratio | Percent | Monthly | Bank of Ghana |
+| Capital Adequacy Ratio | GHA_FSI_1 | Capital adequacy ratio | Percent | Monthly | Bank of Ghana |
 | Gross Domestic Product (GDP), production, real | GHA_NAT_1 | Real GDP at 2013 prices | GHS million | Quarterly | Ghana Statistical Service |
 
 ## Frequency treatment
