@@ -202,3 +202,43 @@ def test_m2_plus_september_crosswalk_confirms_historical_rm_mapping():
 
         assert abs(project_value - official_m2plus) < 0.01
         assert abs(project_value - official_rm) > 1000
+
+
+
+def test_m2_plus_monthly_validation_matches_official_series_except_september():
+    """The 2021–2022 monthly crosswalk should isolate the September mapping error."""
+    crosswalk = (
+        ROOT / "data" / "audit" / "m2_plus_monthly_validation_2021_2022.csv"
+    )
+    with crosswalk.open(encoding="utf-8", newline="") as crosswalk_file:
+        rows = list(csv.DictReader(crosswalk_file))
+
+    assert len(rows) == 22
+    m2_matches = [
+        row for row in rows
+        if row["assessment"] == "Matches M2+ at project one-decimal precision"
+    ]
+    rm_mismatches = [
+        row for row in rows
+        if row["assessment"] == "Matches Reserve Money; M2+ mapping error"
+    ]
+
+    assert len(m2_matches) == 20
+    assert len(rm_mismatches) == 2
+    assert {row["reference_month"] for row in rm_mismatches} == {
+        "2021-09", "2022-09"
+    }
+
+    for row in m2_matches:
+        assert float(row["absolute_difference_from_m2plus"]) <= 0.06
+        assert row["source_url"]
+
+    for row in rm_mismatches:
+        assert abs(
+            float(row["project_csv_m2plus"])
+            - float(row["official_bog_reserve_money"])
+        ) < 0.01
+        assert abs(
+            float(row["project_csv_m2plus"])
+            - float(row["official_bog_m2plus"])
+        ) > 1000
