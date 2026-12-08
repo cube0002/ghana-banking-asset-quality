@@ -26,7 +26,7 @@ The repository contains two source files:
 - data/raw/data_first.csv: monthly banking and macro-financial indicators.
 - data/raw/data_first2.csv: quarterly real GDP observations.
 
-The monthly source file contains observations from January 2010 to December 2025. The GDP source file contains quarterly observations from 2006Q1 to 2025Q3. These are source-file coverage dates, not a claim that every model uses every observation. Missing values and transformations can change the effective estimation sample.
+The monthly source file now contains 248 observations from January 2006 to August 2026, based on the Bank of Ghana Database Portal export dated 8 December 2026. The quarterly GDP source remains at 2006Q1–2025Q3. The monthly indicator window therefore extends beyond the available GDP window; models requiring GDP will have a shorter sample. These are source-file coverage dates, not a claim that every model uses every observation.
 
 | Indicator | Description | Source recorded in the source file |
 |---|---|---|
@@ -42,14 +42,14 @@ The monthly source file contains observations from January 2010 to December 2025
 
 See data/README.md for the variable dictionary and source notes.
 
-The current raw-data audit found a systematic September mapping problem: for every year from 2011 through 2023, the value labelled M2+ matches Bank of Ghana Reserve Money (RM) to published precision, rather than Total Liquidity (M2+). The September 2010 value is also close to the later-vintage RM figure. By contrast, the September 2024 and 2025 values match official M2+ to published precision. A month-by-month cross-check of 2021 and January–October 2022 found that 20 of 22 observations match official M2+ at the project's one-decimal precision; the two exceptions are September 2021 and September 2022, which match Reserve Money. M2+ remains excluded from the formal modelling diagnostics until the full monthly history has been reconciled. See [the raw-data audit](docs/DATA_AUDIT_2026-12.md), [the September source crosswalk](data/audit/m2_plus_september_reconciliation.csv) and [the 2018–2020 monthly checks](data/audit/m2_plus_monthly_validation_2018_2020.csv) and [the 2021–2022 monthly validation](data/audit/m2_plus_monthly_validation_2021_2022.csv); the raw source values have not been silently altered.
+A full monthly comparison against the 8 December 2026 Bank of Ghana Database Portal export is now documented in [the source reconciliation audit](docs/DATA_AUDIT_2026-12.md) and its machine-readable comparison files. The export resolves the previous M2+ September mapping problem and supplies November–December 2025 observations. It also introduces a different exchange-rate series mnemonic (`GHA_EXR-05` rather than the previous `GHA_EXR_1`), so the exchange-rate history is treated as a series-definition/vintage change requiring review rather than a routine rounding update. The new portal export is preserved separately, and the standardized monthly source file is rebuilt from it.
 
 
 ### Frequency and measurement
 
 Most banking and macro-financial series are monthly, while real GDP is quarterly. The current monthly preparation workflow converts quarterly GDP to a monthly index by linear interpolation so that it can be aligned with monthly indicators. Those interpolated values are estimates between quarterly observations; they are **not observed monthly GDP**. I have also added `load_quarterly_gdp()` to preserve the original quarterly observations for analysis at their source frequency. This allows me to compare a quarterly specification with monthly workflows rather than treating interpolated GDP as genuine monthly information.
 
-The raw monthly file also contains missing values for some indicators near the end of the sample. Estimation samples should therefore be reported for each model rather than assumed to be identical.
+The December 2026 portal export contains 248 monthly observations and no blank values across the eight exported variables. However, the provider metadata lists January 2010 as the first observation for the gold-price series even though the export contains values from January 2006; this metadata inconsistency is recorded in the audit. Estimation samples should still be reported for each model because GDP has a shorter source window and transformations can change the effective sample.
 
 ## Analytical approach
 
