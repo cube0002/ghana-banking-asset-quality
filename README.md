@@ -42,7 +42,7 @@ The monthly source file contains observations from January 2010 to December 2025
 
 See data/README.md for the variable dictionary and source notes.
 
-The current raw-data audit found that September 2021–2023 values in the field labelled M2+ match Bank of Ghana Reserve Money figures rather than Total Liquidity (M2+). M2+ is therefore excluded from the formal modelling diagnostics pending full historical reconciliation. See [the raw-data audit](docs/DATA_AUDIT_2026-12.md); the source values have not been silently altered.
+The current raw-data audit found a systematic September mapping problem: for every year from 2011 through 2023, the value labelled M2+ matches Bank of Ghana Reserve Money (RM) to published precision, rather than Total Liquidity (M2+). The September 2010 value is also close to the later-vintage RM figure. By contrast, the September 2024 and 2025 values match official M2+ to published precision. M2+ remains excluded from the formal modelling diagnostics until the full monthly history has been reconciled, because the September checks do not rule out errors in other months. See [the raw-data audit](docs/DATA_AUDIT_2026-12.md) and [the September source crosswalk](data/audit/m2_plus_september_reconciliation.csv); the raw source values have not been silently altered.
 
 
 ### Frequency and measurement
