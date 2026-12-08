@@ -9,6 +9,8 @@ This directory separates the downloaded source files from the prepared analysis 
 The source files include metadata rows after the observations. The loader identifies dated observations by parsing the date or quarter field rather than relying on a fixed number of rows.
 
 - `raw/bog_financial_soundness.csv`: historical monthly Bank of Ghana financial soundness indicators from the GSS StatsBank mirror (experimental connector; kept separate from the original monthly macro file).
+- `audit/m2_plus_september_reconciliation.csv`: selected official M2+ and Reserve Money comparisons for September 2010–2025.
+- `audit/m2_plus_monthly_validation_2021_2022.csv`: month-by-month comparison of project M2+ with the Bank of Ghana Monetary Survey for 2021 and January–October 2022.
 - `raw/bog_summary_jul_2026.csv`: manually transcribed July 2026 Bank of Ghana banking-sector indicator vintage, covering June 2025–June 2026. The PDF is publicly posted on the official BoG website but carries a DRAFT watermark; this status is retained in each row's source note.
 - `raw/bog_summary_sep_2026.csv`: manually transcribed September 2026 BoG vintage, covering August 2025–August 2026. Its PDF also carries a DRAFT watermark.
 - `raw/bog_summary_nov_2026.csv`: manually transcribed monthly banking-sector indicators from the Bank of Ghana's 17 November 2026 Summary of Economic and Financial Data, covering October 2025–October 2026. Its PDF also carries a DRAFT watermark. Each observation retains the publication date and official PDF URL.
