@@ -178,7 +178,7 @@ def test_monthly_source_covers_jan_2006_to_aug_2026():
 
     dated_rows = [
         row for row in rows
-        if re.fullmatch(r"\\d{2}/\\d{2}/\\d{4}", row["Name of Series"] or "")
+        if re.fullmatch(r"[0-9]{2}/[0-9]{2}/[0-9]{4}", row["Name of Series"] or "")
     ]
     dates = [
         datetime.strptime(row["Name of Series"], "%d/%m/%Y")
