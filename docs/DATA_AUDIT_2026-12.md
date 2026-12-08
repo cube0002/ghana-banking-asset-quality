@@ -113,6 +113,22 @@ Every September from 2011 through 2023 now has an official RM cross-check: the p
 
 The official sources are linked row-by-row in the CSV. These point-in-time cross-checks are sufficient to keep the entire September 2010–2023 block quarantined, but not to fill in replacement values. The raw series must remain unchanged until the complete monthly source series has been recovered and reconciled.
 
-## 7. Reproducibility boundary
+## 7. Monthly cross-check against the Bank of Ghana Monetary Survey
+
+A full-month comparison is now available for 2021 and January–October 2022 using the Bank of Ghana's live Monthly Monetary Survey table. The official page lists Total Liquidity (M2+) and Reserve Money as separate monthly variables, both in millions of Ghana cedis. Comparing the project file at its published one-decimal precision gives:
+
+| Period | Months checked | Matches official M2+ | Matches Reserve Money instead |
+|---|---:|---:|---:|
+| 2021 | 12 | 11 | 1 (September) |
+| January–October 2022 | 10 | 9 | 1 (September) |
+| **Total** | **22** | **20** | **2 (both September)** |
+
+The project values differ from the official M2+ values by no more than GH¢0.06 million in the 20 matching months, consistent with the project's one-decimal rounding. In September 2021 and September 2022, the project values match Reserve Money exactly and differ materially from M2+.
+
+The monthly crosswalk is stored in `data/audit/m2_plus_monthly_validation_2021_2022.csv`. The Bank of Ghana page currently displays November and December 2022 as 0.00; these are treated as unavailable in this validation and are not compared as genuine zero observations.
+
+This narrows the observed issue: it is not evidence that the whole 2021–2022 monthly M2+ series is corrupted. In the 22-month window checked, the mapping error is isolated to September in both years. However, the whole M2+ series remains excluded from formal modelling diagnostics until equivalent month-by-month checks are completed for the earlier years and the rest of the sample. This avoids silently assuming that the pattern is confined to the observed years.
+
+## 8. Reproducibility boundary
 
 The raw CSV and quarterly GDP source have not been edited. This audit is based on parsing the repository's raw monthly file and checking selected values against the cited Bank of Ghana publications. The notebook has been updated to quarantine M2+, but a full local notebook execution and empirical test run are still required before its generated outputs can be treated as reproduced results.
