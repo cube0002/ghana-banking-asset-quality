@@ -29,7 +29,7 @@ The missing M2+ and gold-price observations are retained as missing. No forward 
 
 The project CSV contains unusually low September values for the field labelled `Total Liquidity (M2+)` across 2010–2023. The pattern is not present in the September 2024 and September 2025 values.
 
-The Bank of Ghana's official statistical bulletins confirm that multiple September values in the project file are not M2+ observations. In September 2012, the project value matches Reserve Money to rounding, not M2+. The September 2021–2023 project values exactly match the corresponding Reserve Money (RM) observations:
+The Bank of Ghana's official statistical bulletins confirm that multiple September values in the project file are not M2+ observations. The September 2015 and September 2018 checks now also confirm that the project values match Reserve Money exactly, not M2+. The September 2012 value matches Reserve Money to rounding, and the September 2021–2023 project values exactly match the corresponding Reserve Money (RM) observations:
 
 | Reference month | Value in project CSV, labelled M2+ | Official Total Liquidity (M2+) | Official Reserve Money (RM) |
 |---|---:|---:|---:|
@@ -40,6 +40,8 @@ The Bank of Ghana's official statistical bulletins confirm that multiple Septemb
 
 Sources:
 
+- Bank of Ghana, *Quarterly Bulletin, July–September 2015*, Table 4.1: https://www.bog.gov.gh/wp-content/uploads/2019/07/Q3-2015.pdf
+- Bank of Ghana, *Monthly Statistical Bulletin — September 2018*, Monetary Survey, Table 1: https://www.bog.gov.gh/wp-content/uploads/2019/07/Statistical-Bulletin-September-2018-1.pdf
 - Bank of Ghana, *Statistical Bulletin — September 2021*, Monetary Survey, Table 1: https://www.bog.gov.gh/wp-content/uploads/2021/11/Statistical-Bulletin-September-2021.pdf
 - Bank of Ghana, *Statistical Bulletin — September 2023*, Monetary Survey, Table 1: https://www.bog.gov.gh/wp-content/uploads/2024/05/Statistical-Bulletin-SEPTEMBER-2023.pdf
 - Bank of Ghana, *Statistical Bulletin — December 2021*, Monetary Survey, Table 1: https://www.bog.gov.gh/wp-content/uploads/2022/03/Statistical-Bulletin-DECEMBER-2021.pdf
@@ -71,7 +73,7 @@ The diagnostics notebook now exports the suspicious September observations, thei
 
 ## 6. Extended September cross-check
 
-The suspicious pattern is not confined to the three years in the initial check. The raw September values for 2010–2023 are listed in `data/audit/m2_plus_september_reconciliation.csv`. Twelve distinct years have direct official M2+ level comparisons located so far:
+The suspicious pattern is not confined to the three years in the initial check. The raw September values for 2010–2023 are listed in `data/audit/m2_plus_september_reconciliation.csv`. All 14 years from September 2010 through September 2023 now have direct official M2+ level comparisons:
 
 | September | Project CSV value labelled M2+ | Official M2+ | Evidence |
 |---|---:|---:|---|
@@ -88,7 +90,7 @@ The suspicious pattern is not confined to the three years in the initial check. 
 | 2022 | 53,503.90 | 160,157.59 | BoG Monetary Survey time-series table |
 | 2023 | 63,496.22 | 219,162.17 | BoG November 2023 monetary policy report |
 
-For September 2011, 2012 and 2014, the project values match Reserve Money to rounding; the same exact RM match is confirmed for September 2021–2023. This establishes the M2+/RM series-mapping problem in at least six years. For 2010, 2013 and 2019–2020, the M2+ mismatch is confirmed but the exact Reserve Money match has not yet been established. The remaining two September years (2015 and 2018) remain pending direct official level cross-checks. The 2010 example also illustrates source-vintage revisions: one BoG report records September 2010 M2+ as 11,464, while a later report records 11,171. The full crosswalk records blanks rather than inferred or interpolated values.
+For September 2011, 2012 and 2014, the project values match Reserve Money to rounding. Exact RM matches are confirmed for September 2015, 2018 and 2021–2023. This establishes the M2+/RM series-mapping problem in at least eight years. For 2010, 2013 and 2019–2020, the M2+ mismatch is confirmed but the exact Reserve Money match has not yet been established. The 2010 example also illustrates source-vintage revisions: one BoG report records September 2010 M2+ as 11,464, while a later report records 11,171. The full crosswalk records blanks rather than inferred or interpolated values.
 
 The official sources are linked row-by-row in the CSV. These point-in-time cross-checks are sufficient to keep the entire September 2010–2023 block quarantined, but not to fill in replacement values. The raw series must remain unchanged until the complete monthly source series has been recovered and reconciled.
 
