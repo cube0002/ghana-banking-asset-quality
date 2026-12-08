@@ -150,3 +150,19 @@ def test_time_series_notebook_exposes_combined_predictive_distribution_gate():
     assert "RUN_JOINT_ARDL_PREDICTIVE_DISTRIBUTION = False" in all_source
     assert "forecast_ardl_predictive_distribution" in all_source
     assert "ardl_joint_predictive_distribution.csv" in all_source
+
+def test_m2_plus_is_quarantined_pending_source_reconciliation():
+    """The contaminated M2+ series must not enter transformations or unit-root tests."""
+    notebook = _load_diagnostics_notebook()
+    all_source = "\n".join(
+        "".join(cell.get("source", []))
+        if isinstance(cell.get("source", ""), list)
+        else cell.get("source", "")
+        for cell in notebook["cells"]
+    )
+
+    assert "m2_plus_september_source_review.csv" in all_source
+    assert "M2+ is quarantined from the modelling transformations" in all_source
+    assert 'core_levels["log M2+"]' not in all_source
+    assert 'candidate_changes["M2+ growth' not in all_source
+    assert "Quarantined pending reconciliation" in all_source
