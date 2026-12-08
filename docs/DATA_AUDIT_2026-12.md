@@ -34,6 +34,8 @@ The Bank of Ghana's official statistical bulletins confirm that multiple Septemb
 | Reference month | Value in project CSV, labelled M2+ | Official Total Liquidity (M2+) | Official Reserve Money (RM) |
 |---|---:|---:|---:|
 | September 2012 | 6,481.85 | 20,412.00 | 6,482.00 |
+| September 2015 | 11,354.60 | 39,524.60 | 11,354.60 |
+| September 2018 | 20,196.06 | 73,821.71 | 20,196.06 |
 | September 2021 | 39,156.13 | 124,596.60 | 39,156.13 |
 | September 2022 | 53,503.90 | 160,157.59 | 53,503.90 |
 | September 2023 | 63,496.22 | 219,162.17 | 63,496.22 |
@@ -82,8 +84,10 @@ The suspicious pattern is not confined to the three years in the initial check. 
 | 2012 | 6,481.85 | 20,412.00 | BoG July 2013 report; project value matches Reserve Money (6,482) to rounding |
 | 2013 | 7,844.67 | 23,998.00 | BoG July 2014 monetary report |
 | 2014 | 10,619.49 | 32,052.00 | BoG November 2014 report; project value matches Reserve Money (10,619) to rounding |
+| 2015 | 11,354.60 | 39,524.60 | BoG Q3 2015 bulletin; project value exactly matches Reserve Money (11,354.60) |
 | 2016 | 15,398.54 | 48,344.65 | BoG Q3 2017 statistical bulletin |
 | 2017 | 17,321.66 | 59,491.10 | BoG Q3 2017 statistical bulletin |
+| 2018 | 20,196.06 | 73,821.71 | BoG September 2018 bulletin; project value exactly matches Reserve Money (20,196.06) |
 | 2019 | 23,027.84 | 85,873.10 | BoG November 2020 monetary report |
 | 2020 | 30,338.05 | 109,134.40 | BoG November 2020 monetary report |
 | 2021 | 39,156.13 | 124,596.60 | BoG March 2022 monetary policy report |
