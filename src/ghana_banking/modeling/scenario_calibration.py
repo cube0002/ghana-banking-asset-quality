@@ -137,7 +137,7 @@ def calibrate_historical_scenario_paths(
         model_series = raw.diff().dropna() if is_integrated else raw
         if len(model_series) < min_observations - int(is_integrated):
             raise ValueError(f"Insufficient transformed history for {variable!r}.")
-        fitted = AutoReg(model_series, lags=1, trend="c", old_names=False).fit()
+        fitted = AutoReg(model_series, lags=1, trend="c").fit()
         phi = float(np.asarray(fitted.params)[-1])
         if not np.isfinite(phi) or abs(phi) >= 1:
             raise ValueError(
