@@ -14,7 +14,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from statsmodels.tsa.ardl import UECM
-from statsmodels.stats.diagnostic import acorr_ljungbox, het_breuschpagan
+from statsmodels.stats.diagnostic import acorr_ljungbox, het_arch, het_breuschpagan
 from statsmodels.stats.stattools import jarque_bera
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -77,10 +77,14 @@ def main() -> None:
         # Explicit residual checks: ARDLResults.test_serial_correlation has
         # version-dependent output layouts; use the standard diagnostic APIs.
         lb = acorr_ljungbox(fitted.resid, lags=[12, 24], return_df=True)
+        # Use the fitted conditional mean as the variance auxiliary regressor.
+        # The full internal ARDL design matrix can be rank-deficient, making
+        # the standard Breusch-Pagan auxiliary regression unreliable.
         bp = het_breuschpagan(
             fitted.resid,
-            np.column_stack([np.ones(len(fitted.resid)), fitted.model._x]),
+            np.column_stack([np.ones(len(fitted.resid)), np.asarray(fitted.fittedvalues)]),
         )
+        arch_stat, arch_pvalue, _, _ = het_arch(fitted.resid, nlags=12)
         jb_stat, jb_pvalue, _, _ = jarque_bera(fitted.resid)
         row = {
             "npl_lags": p,
@@ -100,7 +104,8 @@ def main() -> None:
             "error_correction_y_lag1": float(fitted.params.get("npl_ratio.L1", np.nan)),
             "ljung_box_pvalue_lag12": float(lb.loc[12, "lb_pvalue"]),
             "ljung_box_pvalue_lag24": float(lb.loc[24, "lb_pvalue"]),
-            "breusch_pagan_pvalue": float(bp[1]),
+            "breusch_pagan_fitted_mean_pvalue": float(bp[1]),
+            "arch_lm_pvalue_lag12": float(arch_pvalue),
             "jarque_bera_pvalue": float(jb_pvalue),
         }
         rows.append(row)
