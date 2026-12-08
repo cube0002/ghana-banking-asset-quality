@@ -14,6 +14,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from statsmodels.tsa.ardl import UECM
+from statsmodels.stats.diagnostic import acorr_ljungbox, het_breuschpagan
+from statsmodels.stats.stattools import jarque_bera
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW_FILE = ROOT / "data" / "raw" / "data_first.csv"
@@ -72,7 +74,14 @@ def main() -> None:
         )
         critical = result.critical_values
         pvalues = result.pvalue
-        serial = fitted.test_serial_correlation(lags=12)
+        # Explicit residual checks: ARDLResults.test_serial_correlation has
+        # version-dependent output layouts; use the standard diagnostic APIs.
+        lb = acorr_ljungbox(fitted.resid, lags=[12, 24], return_df=True)
+        bp = het_breuschpagan(
+            fitted.resid,
+            np.column_stack([np.ones(len(fitted.resid)), fitted.model._x]),
+        )
+        jb_stat, jb_pvalue, _, _ = jarque_bera(fitted.resid)
         row = {
             "npl_lags": p,
             "exog_lags": 1,
@@ -89,7 +98,10 @@ def main() -> None:
             "critical_99_lower": float(critical.loc[99.0, "lower"]),
             "critical_99_upper": float(critical.loc[99.0, "upper"]),
             "error_correction_y_lag1": float(fitted.params.get("npl_ratio.L1", np.nan)),
-            "serial_correlation_pvalue_lag12": float(serial.iloc[-1, 1]),
+            "ljung_box_pvalue_lag12": float(lb.loc[12, "lb_pvalue"]),
+            "ljung_box_pvalue_lag24": float(lb.loc[24, "lb_pvalue"]),
+            "breusch_pagan_pvalue": float(bp[1]),
+            "jarque_bera_pvalue": float(jb_pvalue),
         }
         rows.append(row)
         detail[str(p)] = {
