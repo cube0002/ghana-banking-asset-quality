@@ -16,7 +16,7 @@ def plot_npl_timeline(
 ) -> plt.Axes:
     """Plot NPL ratio over time with key events marked.
     
-    Shows the NPL journey from 2010 to present, highlighting major events
+    Shows the NPL journey across the available sample, highlighting major events
     like banking reforms, the IMF program, and COVID.
     
     Args:
@@ -108,7 +108,7 @@ def plot_npl_timeline(
     
     # Formatting
     ax.set_title(
-        "Timeline of Ghana's Banking Sector NPLs (2010 - 2025)",
+        f"Timeline of Ghana's Banking Sector NPLs ({df.index.min():%Y} - {df.index.max():%Y})",
         fontsize=16,
         fontweight='bold',
         pad=20
