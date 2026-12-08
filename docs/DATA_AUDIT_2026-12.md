@@ -113,7 +113,15 @@ Every September from 2011 through 2023 now has an official RM cross-check: the p
 
 The official sources are linked row-by-row in the CSV. These point-in-time cross-checks are sufficient to keep the entire September 2010–2023 block quarantined, but not to fill in replacement values. The raw series must remain unchanged until the complete monthly source series has been recovered and reconciled.
 
-## 7. Monthly cross-check against the Bank of Ghana Monetary Survey
+## 7. Monthly cross-checks against Bank of Ghana publications
+
+### 2019–2020 selected months
+
+A 13-observation cross-check for September and December 2019, January–October 2020 and December 2020 uses archived Bank of Ghana monetary reports. Ten observations match M2+ at the project file's published precision. September 2019 and September 2020 match Reserve Money instead. December 2020 differs from the March 2021 Bank of Ghana M2+ value by GH¢42.70 million; the difference is recorded as a source-vintage discrepancy pending reconciliation, not as a confirmed mapping error.
+
+The 2019–2020 crosswalk is stored in `data/audit/m2_plus_monthly_validation_2019_2020.csv`. The source reports provide M2+ levels and, for selected months, Reserve Money values.
+
+### 2021–2022 monthly observations
 
 A full-month comparison is now available for 2021 and January–October 2022 using the Bank of Ghana's live Monthly Monetary Survey table. The official page lists Total Liquidity (M2+) and Reserve Money as separate monthly variables, both in millions of Ghana cedis. Comparing the project file at its published one-decimal precision gives:
 
@@ -123,9 +131,11 @@ A full-month comparison is now available for 2021 and January–October 2022 usi
 | January–October 2022 | 10 | 9 | 1 (September) |
 | **Total** | **22** | **20** | **2 (both September)** |
 
+Across the 35 selected monthly observations now checked from September 2019 through October 2022, 30 match official M2+ at the project file's precision, four match Reserve Money instead (September 2019–2022), and one has an unresolved source-vintage difference (December 2020). This is a targeted validation sample, not a complete monthly audit of every date in the 2010–2025 file.
+
 The project values differ from the official M2+ values by no more than GH¢0.06 million in the 20 matching months, consistent with the project's one-decimal rounding. In September 2021 and September 2022, the project values match Reserve Money exactly and differ materially from M2+.
 
-The monthly crosswalk is stored in `data/audit/m2_plus_monthly_validation_2021_2022.csv`. The Bank of Ghana page currently displays November and December 2022 as 0.00; these are treated as unavailable in this validation and are not compared as genuine zero observations.
+The 2021–2022 monthly crosswalk is stored in `data/audit/m2_plus_monthly_validation_2021_2022.csv`. The Bank of Ghana page currently displays November and December 2022 as 0.00; these are treated as unavailable in this validation and are not compared as genuine zero observations.
 
 This narrows the observed issue: it is not evidence that the whole 2021–2022 monthly M2+ series is corrupted. In the 22-month window checked, the mapping error is isolated to September in both years. However, the whole M2+ series remains excluded from formal modelling diagnostics until equivalent month-by-month checks are completed for the earlier years and the rest of the sample. This avoids silently assuming that the pattern is confined to the observed years.
 
