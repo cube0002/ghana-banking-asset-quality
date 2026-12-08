@@ -3,6 +3,8 @@
 import ast
 import csv
 import json
+import re
+from datetime import datetime
 from pathlib import Path
 
 
@@ -152,8 +154,8 @@ def test_time_series_notebook_exposes_combined_predictive_distribution_gate():
     assert "forecast_ardl_predictive_distribution" in all_source
     assert "ardl_joint_predictive_distribution.csv" in all_source
 
-def test_m2_plus_is_quarantined_pending_source_reconciliation():
-    """The contaminated M2+ series must not enter transformations or unit-root tests."""
+def test_m2_plus_is_available_after_portal_export_reconciliation():
+    """The refreshed portal series is a candidate, not an automatically selected regressor."""
     notebook = _load_diagnostics_notebook()
     all_source = "\n".join(
         "".join(cell.get("source", []))
@@ -162,11 +164,32 @@ def test_m2_plus_is_quarantined_pending_source_reconciliation():
         for cell in notebook["cells"]
     )
 
-    assert "m2_plus_september_source_review.csv" in all_source
-    assert "M2+ is quarantined from the modelling transformations" in all_source
-    assert 'core_levels["log M2+"]' not in all_source
-    assert 'candidate_changes["M2+ growth' not in all_source
-    assert "Quarantined pending reconciliation" in all_source
+    assert 'core_levels["log M2+"]' in all_source
+    assert 'candidate_changes["M2+ growth (monthly log change, %)"]' in all_source
+    assert "M2+ source mapping has been reconciled" in all_source
+    assert "Quarantined pending reconciliation" not in all_source
+
+
+def test_monthly_source_covers_jan_2006_to_aug_2026():
+    """The normalized monthly source should contain 248 unique monthly rows."""
+    source = ROOT / "data" / "raw" / "data_first.csv"
+    with source.open(encoding="utf-8", newline="") as source_file:
+        rows = list(csv.DictReader(source_file))
+
+    dated_rows = [
+        row for row in rows
+        if re.fullmatch(r"\\d{2}/\\d{2}/\\d{4}", row["Name of Series"] or "")
+    ]
+    dates = [
+        datetime.strptime(row["Name of Series"], "%d/%m/%Y")
+        for row in dated_rows
+    ]
+
+    assert len(dated_rows) == 248
+    assert dates[0] == datetime(2006, 1, 1)
+    assert dates[-1] == datetime(2026, 8, 1)
+    assert len(set(dates)) == 248
+    assert all(row["Total Liquidity (M2+)"] for row in dated_rows)
 
 
 
