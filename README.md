@@ -23,7 +23,8 @@ I am organising the work around four tasks:
 
 The repository contains two source files:
 
-- data/raw/data_first.csv: monthly banking and macro-financial indicators.
+- data/raw/data_first.csv: standardized monthly banking and macro-financial indicators.
+- data/raw/bog_database_portal_export_2026-12-08.csv: archived Bank of Ghana Database Portal export used for the December 2026 refresh.
 - data/raw/data_first2.csv: quarterly real GDP observations.
 
 The monthly source file now contains 248 observations from January 2006 to August 2026, based on the Bank of Ghana Database Portal export dated 8 December 2026. The quarterly GDP source remains at 2006Q1–2025Q3. The monthly indicator window therefore extends beyond the available GDP window; models requiring GDP will have a shorter sample. These are source-file coverage dates, not a claim that every model uses every observation.
