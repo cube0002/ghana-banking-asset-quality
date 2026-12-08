@@ -8,6 +8,7 @@ on:
       - ".github/workflows/actual-ardl-backtest.yml"
       - "scripts/run_actual_ardl_predictive_backtest.py"
       - "scripts/run_ardl_specification_diagnostics.py"
+      - "scripts/run_ardl_bounds_test.py"
       - "src/ghana_banking/modeling/**"
       - "data/raw/data_first.csv"
   workflow_dispatch:
@@ -42,6 +43,9 @@ jobs:
 
       - name: Run ARDL integration and break diagnostics
         run: python scripts/run_ardl_specification_diagnostics.py
+
+      - name: Run finite-sample ARDL bounds-test screening
+        run: python scripts/run_ardl_bounds_test.py
 
       - name: Run actual-data expanding-window backtest
         run: python scripts/run_actual_ardl_predictive_backtest.py
