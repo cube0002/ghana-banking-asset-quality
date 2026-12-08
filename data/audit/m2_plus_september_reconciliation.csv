@@ -1,15 +1,16 @@
-year,month,project_csv_value_labelled_m2plus,official_m2plus_value,official_reserve_money_value,comparison_status,official_source
-2010,September,3149.77,11171,,,M2+ differs; RM cross-check pending,https://www.bog.gov.gh/wp-content/uploads/2020/05/monetary-and-financial-developments-report-september-2011-1.pdf
-2011,September,4341.41,,,,Awaiting direct official cross-check,
-2012,September,6481.85,,,,Awaiting direct official cross-check,
-2013,September,7844.67,23998,,,M2+ differs; RM cross-check pending,https://www.bog.gov.gh/wp-content/uploads/2020/05/Monetary-Financial-Developments-July-2014.pdf
-2014,September,10619.49,,,,Awaiting direct official cross-check,
-2015,September,11354.6,,,,Awaiting direct official cross-check,
-2016,September,15398.54,,,,Awaiting direct official cross-check,
-2017,September,17321.66,,,,Awaiting direct official cross-check,
-2018,September,20196.06,,,,Awaiting direct official cross-check,
-2019,September,23027.84,85873.1,,,M2+ differs; RM cross-check pending,https://www.bog.gov.gh/wp-content/uploads/2022/03/Monetary-and-Financial-Developments-November-2020.pdf
-2020,September,30338.05,109134.4,,,M2+ differs; RM cross-check pending,https://www.bog.gov.gh/wp-content/uploads/2022/03/Monetary-and-Financial-Developments-November-2020.pdf
-2021,September,39156.13,124596.60,39156.13,Exact match to RM; differs from M2+,https://www.bog.gov.gh/wp-content/uploads/2022/04/Monetary-Policy-Report-March-2022.pdf
-2022,September,53503.9,160157.59,53503.90,Exact match to RM; differs from M2+,https://www.bog.gov.gh/economic-data/monetary-survey/
-2023,September,63496.22,219162.17,63496.22,Exact match to RM; differs from M2+,https://www.bog.gov.gh/wp-content/uploads/2023/12/Monetary-Policy-Report-November-2023.pdf
+reference_month,project_csv_value_labelled_m2plus,official_m2plus_value,official_reserve_money_value,publication_vintage,match_assessment,official_source_url,notes
+2010-09,3149.77,11464,,,M2+ differs; later vintage differs too,https://www.bog.gov.gh/wp-content/uploads/2020/05/monetary-and-financial-developments-report-december-2010.pdf,December 2010 report records September M2+ as 11464; September 2011 report later records 11171, indicating revision
+2010-09,3149.77,11171,,,M2+ differs; later published vintage,https://www.bog.gov.gh/wp-content/uploads/2020/05/monetary-and-financial-developments-report-september-2011-1.pdf,September 2011 report reports revised September 2010 M2+ of 11171
+2011-09,4341.41,,,,Awaiting direct official cross-check,,
+2012-09,6481.85,20412,6482,July 2013,Project value matches RM to rounding; differs from M2+,https://www.bog.gov.gh/wp-content/uploads/2020/05/Monetary-and-Financial-Developments-Report-July-2013.pdf,BoG appendix reports M2+ 20412 and Reserve Money 6482
+2013-09,7844.67,23998,,,M2+ differs; RM cross-check pending,https://www.bog.gov.gh/wp-content/uploads/2020/05/Monetary-Financial-Developments-July-2014.pdf,
+2014-09,10619.49,,,,Awaiting direct official cross-check,,
+2015-09,11354.6,,,,Awaiting direct official cross-check,,
+2016-09,15398.54,,,,Awaiting direct official cross-check,,
+2017-09,17321.66,,,,Awaiting direct official cross-check,,
+2018-09,20196.06,,,,Awaiting direct official cross-check,,
+2019-09,23027.84,85873.1,,,M2+ differs; RM cross-check pending,https://www.bog.gov.gh/wp-content/uploads/2022/03/Monetary-and-Financial-Developments-November-2020.pdf,
+2020-09,30338.05,109134.4,,,M2+ differs; RM cross-check pending,https://www.bog.gov.gh/wp-content/uploads/2022/03/Monetary-and-Financial-Developments-November-2020.pdf,
+2021-09,39156.13,124596.60,39156.13,March 2022,Exact match to RM; differs from M2+,https://www.bog.gov.gh/wp-content/uploads/2022/04/Monetary-Policy-Report-March-2022.pdf,
+2022-09,53503.9,160157.59,53503.90,BoG Monetary Survey,Exact match to RM; differs from M2+,https://www.bog.gov.gh/economic-data/monetary-survey/,
+2023-09,63496.22,219162.17,63496.22,November 2023,Exact match to RM; differs from M2+,https://www.bog.gov.gh/wp-content/uploads/2023/12/Monetary-Policy-Report-November-2023.pdf,
