@@ -71,20 +71,22 @@ The diagnostics notebook now exports the suspicious September observations, thei
 
 ## 7. Extended September cross-check
 
-The suspicious pattern is not confined to the three years in the initial check. The raw September values for 2010–2023 are listed in `data/audit/m2_plus_september_reconciliation.csv`. Eight distinct years have direct official M2+ level comparisons located so far:
+The suspicious pattern is not confined to the three years in the initial check. The raw September values for 2010–2023 are listed in `data/audit/m2_plus_september_reconciliation.csv`. Ten distinct years have direct official M2+ level comparisons located so far:
 
 | September | Project CSV value labelled M2+ | Official M2+ | Evidence |
 |---|---:|---:|---|
-| 2010 | 3,149.77 | 11,464.00 (2010 report); 11,171.00 (2011 report) | BoG December 2010 and September 2011 monetary reports |
-| 2012 | 6,481.85 | 20,412.00 | BoG July 2013 report; the project value matches Reserve Money (6,482) to rounding |
+| 2010 | 3,149.77 | 11,464.00 (2010 report); 11,171.00 (2011 report) | BoG December 2010 and December 2011 monetary reports |
+| 2011 | 4,341.41 | 15,851.00 | BoG December 2011 report; project value matches Reserve Money (4,341) to rounding |
+| 2012 | 6,481.85 | 20,412.00 | BoG July 2013 report; project value matches Reserve Money (6,482) to rounding |
 | 2013 | 7,844.67 | 23,998.00 | BoG July 2014 monetary report |
+| 2014 | 10,619.49 | 32,052.00 | BoG November 2014 report; project value matches Reserve Money (10,619) to rounding |
 | 2019 | 23,027.84 | 85,873.10 | BoG November 2020 monetary report |
 | 2020 | 30,338.05 | 109,134.40 | BoG November 2020 monetary report |
 | 2021 | 39,156.13 | 124,596.60 | BoG March 2022 monetary policy report |
 | 2022 | 53,503.90 | 160,157.59 | BoG Monetary Survey time-series table |
 | 2023 | 63,496.22 | 219,162.17 | BoG November 2023 monetary policy report |
 
-For September 2012, the project value matches Reserve Money to rounding; the same exact RM match is confirmed for September 2021–2023. This establishes the M2+/RM series-mapping problem in at least four years. For 2010, 2013, and 2019–2020, the M2+ mismatch is confirmed but the exact Reserve Money match has not yet been established. The remaining six September years (2011, 2014–2018) remain pending direct official cross-checks. The 2010 example also illustrates source-vintage revisions: one BoG report records September 2010 M2+ as 11,464, while a later report records 11,171. The full crosswalk records blanks rather than inferred or interpolated values.
+For September 2011, 2012 and 2014, the project values match Reserve Money to rounding; the same exact RM match is confirmed for September 2021–2023. This establishes the M2+/RM series-mapping problem in at least six years. For 2010, 2013 and 2019–2020, the M2+ mismatch is confirmed but the exact Reserve Money match has not yet been established. The remaining four September years (2015–2018) remain pending direct official cross-checks. The 2010 example also illustrates source-vintage revisions: one BoG report records September 2010 M2+ as 11,464, while a later report records 11,171. The full crosswalk records blanks rather than inferred or interpolated values.
 
 The official sources are linked row-by-row in the CSV. These point-in-time cross-checks are sufficient to keep the entire September 2010–2023 block quarantined, but not to fill in replacement values. The raw series must remain unchanged until the complete monthly source series has been recovered and reconciled.
 
