@@ -176,7 +176,7 @@ def expanding_window_joint_macro_ardl_backtest(
             start=origin, end=origin + len(future_index) - 1,
             dynamic=True, exog_oos=macro_path,
         ).summary_frame(alpha=float(significance_level))
-        ar_fit = AutoReg(train_y, lags=benchmark_ar_lags, trend=trend, old_names=False).fit()
+        ar_fit = AutoReg(train_y, lags=benchmark_ar_lags, trend=trend).fit()
         ar_prediction = ar_fit.get_prediction(
             start=origin, end=origin + len(future_index) - 1, dynamic=True,
         ).summary_frame(alpha=float(significance_level))
