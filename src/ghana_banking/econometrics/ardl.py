@@ -205,19 +205,22 @@ def fit_ardl_bounds_model(
     critical_frame = getattr(bounds, "critical_values", None)
     if critical_frame is None:
         critical_frame = bounds.crit_vals
-    crit = critical_frame
     critical_values = [
         {
             "percentile": float(percentile),
             "lower": float(row["lower"]),
             "upper": float(row["upper"]),
         }
-        for percentile, row in crit.iterrows()
+        for percentile, row in critical_frame.iterrows()
     ]
     selected_ic_series = selection.bic if selection_ic == "bic" else selection.aic
     # statsmodels stores the information criterion in the Series index;
     # the Series values contain the selected lag-order tuple.
     selected_ic_value = float(selected_ic_series.index[0])
+    # statsmodels 0.15 renamed BoundsTestResult.stat to statistic.
+    bounds_statistic = getattr(bounds, "statistic", None)
+    if bounds_statistic is None:
+        bounds_statistic = bounds.stat
     return ARDLBoundsResult(
         dependent_variable=dependent_variable,
         regressors=list(regressors),
@@ -234,7 +237,7 @@ def fit_ardl_bounds_model(
         selected_ic_value=selected_ic_value,
         deterministic_trend=trend,
         bounds_case=bounds_case,
-        bounds_statistic=float(bounds.stat),
+        bounds_statistic=float(bounds_statistic),
         bounds_lower_pvalue=lower_p,
         bounds_upper_pvalue=upper_p,
         bounds_decision=decision,
