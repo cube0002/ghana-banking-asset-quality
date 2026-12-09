@@ -201,7 +201,11 @@ def fit_ardl_bounds_model(
                 )
                 long_run[name] = numerator / denominator
 
-    crit = bounds.crit_vals
+    # statsmodels 0.15 renamed BoundsTestResult.crit_vals to critical_values.
+    critical_frame = getattr(bounds, "critical_values", None)
+    if critical_frame is None:
+        critical_frame = bounds.crit_vals
+    crit = critical_frame
     critical_values = [
         {
             "percentile": float(percentile),
